@@ -1,0 +1,34 @@
+ToolMater — DNS records for email authentication (SEOptimer recommendations)
+============================================================================
+
+SEOptimer asked for a DMARC record and an SPF record for toolmater.com.
+These are DNS records: they CANNOT be set from website files. Add them in
+your DNS host's panel (cPanel Zone Editor, Cloudflare DNS, or your domain
+registrar) exactly as below, then re-run the SEOptimer audit after a few
+hours for DNS to propagate.
+
+1) DMARC  (add this one exactly)
+   Type:  TXT
+   Name:  _dmarc
+   Value: v=DMARC1; p=none; rua=mailto:support@toolmater.com
+
+   p=none means "monitor only" — it never blocks your mail. After a few
+   weeks of clean reports you can strengthen it to p=quarantine.
+
+2) SPF  (one TXT record on the root domain — merge, never create two)
+   Type:  TXT
+   Name:  @  (the root domain, toolmater.com)
+   Value: v=spf1 a mx ~all
+
+   This authorises mail sent from your own hosting server / webmail.
+   If you ALSO send mail through another provider, add its include BEFORE
+   the "~all", in the same single record, for example:
+     Google Workspace:  include:_spf.google.com
+     Microsoft 365:     include:spf.protection.outlook.com
+   Example merged record (hosting + Google):
+     v=spf1 a mx include:_spf.google.com ~all
+   FormSubmit form emails are sent by FormSubmit's own servers from their
+   domain, so they do not need an entry here.
+
+Do NOT add a second SPF TXT record if one already exists — edit the
+existing one instead. Two SPF records invalidate both.

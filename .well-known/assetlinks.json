@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.toolmater.app",
+      "sha256_cert_fingerprints": [
+        "B7:CA:7C:4F:09:A1:AE:ED:B4:9C:23:F4:22:56:69:8F:7E:0A:07:03:21:F6:97:8A:9E:BF:16:FF:E1:E2:E1:0A"
+      ]
+    }
+  }
+]

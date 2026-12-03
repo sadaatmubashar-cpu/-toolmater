@@ -1,0 +1,893 @@
+# ============================================================
+# ToolMater - .htaccess (Updated v66 - 2026-12-02)
+# Site: toolmater.com - 169 tools + blog (44 guides), MULTI-PAGE site
+# (har tool aur blog article ka apna asal HTML page hai)
+# Upload this file to: public_html/.htaccess
+# (beside index.html, in the root - NOT inside assets/)
+# Is v66 update mein khaas (pack v66 - 169 tools, 44 guides, ?v=103):
+#  * Poori site ka full check aur fix: WordPress Tools dropdown
+#    ke links (Premium Plugins / Premium Themes) ab theek
+#    navigate karte hain, WP banner images ke paths fix hain,
+#    top promo bar har page par hai (header ke offer buttons
+#    user ke kehne par hataye gaye hain — offers sirf topbar
+#    aur Special Offers section mein hain), category cards ka
+#    CSS fix shamil hai. Token ?v=103 aur service worker
+#    toolmater-v103 kar diya gaya hai.
+#    Allowlist/rules mein koi tabdeeli nahi — 169 tools +
+#    44 blog slugs hain (slug lists neeche updated hain).
+# Is v65 update mein khaas (pack v65 - 169 tools, 44 guides, ?v=102):
+#  * tool-data.js (1 MB se zyada) ab har tool ki apni chhoti
+#    file mein split hai (assets/tool-data/<slug>.js, ~6 KB) —
+#    har tool page sirf apni file load karta hai, baaki pages
+#    koi tool data load nahi karte, aur in-page tool open par
+#    woh file on-demand fetch hoti hai. 13 lambay titles trim
+#    kiye gaye hain, 2 offer pages (hosting-offer aur
+#    muse-ai-free-offer) se duplicate template copy hatayi
+#    gayi hai, blog/word-counter ke 2 near-duplicate
+#    paragraphs dobara likhe gaye hain, WordPress pages ki
+#    copy differentiate ki gayi hai, converter tools ke FAQ
+#    answers mein variation layi gayi hai aur text-diff ka
+#    title retarget kiya gaya hai taake woh pdf-compare se
+#    compete na kare. Token ?v=102 aur service worker
+#    toolmater-v102 kar diya gaya hai.
+#    Allowlist/rules mein koi tabdeeli nahi — 169 tools +
+#    44 blog slugs hain (slug lists neeche updated hain).
+# Is v23 update mein khaas (pack v42 - 130 tools, ?v=75):
+#  * Footer LinkedIn icon polish kiya gaya hai: background-
+#    rectangle path hata kar sirf 'in' glyph rakha gaya hai,
+#    taake teeno social icons (Facebook, X, LinkedIn) ka
+#    visual weight barabar ho. Token v74 se ?v=75 aur
+#    service worker toolmater-v75 kar diya gaya hai.
+#    Allowlist/rules mein koi tabdeeli nahi — 130 tools +
+#    39 blog slugs waisay hi hain.
+# Is v22 update mein khaas (pack v41 - 130 tools, token v74):
+#  * User ke 3 social links footer aur Organization schema
+#    (sameAs) mein add kiye gaye: Facebook, X, LinkedIn.
+#    Allowlist/rules mein koi tabdeeli nahi — 130 tools +
+#    39 blog slugs waisay hi hain.
+# Is v21 update mein khaas (pack v40 - 130 tools, token v73):
+#  * Do tools HATA diye gaye hain: Recipe Finder
+#    (/recipe-finder) aur UUID Generator (/uuid-generator) -
+#    dono ki market demand nahi thi. In ka blog article
+#    /blog/uuid-generator bhi hataya gaya hai (us mein
+#    hataye gaye tool ke dead links thay). Site ab 130 tools
+#    ki hai, sitemap 177 URLs ka hai, blog 39 guides ka hai.
+#    Category counts: Calculators 23, PDF Tools 21, Image &
+#    Daily Use 18, Generators 12, SEO Tools 13, Text Tools
+#    11, Live Lookup Tools 10, Converters 7, Islamic &
+#    Everyday 6, Fun & Inspiration 5, YouTube Tools 4.
+#    Homepage meta description 157 se 152 characters ki gayi
+#    hai. Rules mein koi tabdeeli nahi - generic rewrite
+#    aur 404 rule waisay ke waisay hain.
+# Is v20 update mein khaas (pack v39 - 132 tools, ?v=71):
+#  * Do naye tools add kiye gaye hain: Savings Goal Calculator
+#    (Phase 2, /savings-goal-calculator) aur PNG to JPG Converter
+#    (Phase 3, /png-to-jpg). Site ab 132 tools ki hai, sitemap
+#    180 URLs ka hai. Phase 2 optimizations: Compound Interest
+#    Calculator, Password Generator, Password Strength Checker,
+#    Image Compressor & Resizer, PDF Merger. Phase 3: Split PDF
+#    optimize. Rules mein koi tabdeeli nahi - generic rewrite
+#    aur 404 rule waisay ke waisay hain.
+# Is v19 update mein khaas (pack v38 - 130 tools, ?v=69):
+#  * Tool slug list update: Game Deals Finder hata diya gaya,
+#    Tip Calculator add kiya gaya (130 tools, sitemap 178 URLs).
+#    Rules mein koi tabdeeli nahi — generic rewrite aur 404
+#    rule waisay ke waisay hain.
+# Is v18 update mein khaas (pack v33 - 130 tools, ?v=63):
+#  * Site ab 130 tools ki hai, sitemap 178 URLs ka hai.
+#    Version stamp ?v=63 aur service worker toolmater-v63 hai.
+#  * Naye tools (pack v32 ke baad): Image to Text (OCR),
+#    Social Media Image Resizer, PDF Signer, Regex Tester;
+#    10 naye PDF tools (PDF to PNG, PNG to PDF, PDF Unlocker,
+#    PDF Page Reorder, PDF Metadata Editor, PDF Page Numbers,
+#    PDF Form Filler, PDF Crop Pages, PDF Header & Footer,
+#    PDF Compare); 6 naye SEO tools (Schema Markup Generator,
+#    Robots.txt Generator, SERP Preview, Open Graph Preview,
+#    URL Slug Generator, .htaccess Generator); 8 high-traffic
+#    tools (Math Solver, Freelancer Rate Calculator, Upwork &
+#    Fiverr Fee Calculator, Screen Recorder, Hashtag Generator,
+#    Speech to Text, QR Code Scanner, Voice Recorder);
+#    Salary Calculator (rebuild kar ke Calculators mein) aur
+#    Simple Interest Calculator.
+#  * 11 tools HATA diye gaye hain: card-bin-checker,
+#    number-base-converter, url-encoder, live-radio-player,
+#    remove-spaces, sunrise-sunset, world-clock,
+#    cooking-converter, yt-timestamp, countdown-timer aur
+#    water-intake-calculator. Tasbih Counter bhi hataya gaya
+#    hai (wo ghalti se add hua tha, user ne hatane ko kaha).
+#    In ki koi .html file is pack mein NAHI hai, is liye
+#    Section 2.1/2.2 ki generic rewrite + real-404 in ke
+#    saaf URLs par asal 404 degi. (Fun Fact Generator
+#    maujood hai - hataya NAHI gaya. Morse Code, Roman
+#    Numeral, Countdown Timer aur Water Intake ke BLOG
+#    articles /blog/<slug> par barkarar hain - wo 40 blog
+#    slugs mein shamil hain.)
+#  * Tool pages ki meta descriptions theek ki gayi hain:
+#    ab har tool ki description mukammal jumla hai, koi
+#    "..." par kati hui nahi. FAQ standard ab >=5 hai
+#    (3 tool-specific + 2 standard free-to-use/privacy) -
+#    v17 block mein likha "bilkul 3" ab purana hai.
+#  * Category counts har page par ab kul 130 bante hain
+#    (Text 11, Calculators 21, Converters 7, Generators
+#    13, YouTube 4, Image & Daily Use 18, SEO 13, PDF 21,
+#    Islamic & Everyday 6, Live Lookup 11, Fun &
+#    Inspiration 5).
+#  * Section 2 ke comment mein maujooda allowlist (130 tool
+#    slugs + 40 blog slugs) likh di gayi hai - rewrite
+#    generic hai, lekin allowlist ab bilkul current hai.
+# Is v17 update mein khaas (pack v32 - Background Remover
+# After-preview fix; v17 ki buniyad pack v31 mein bani thi -
+# Background Remover + 9 fazool tools ki safai):
+#  * Naya tool: Background Remover (browser mein chalne wala
+#    on-device AI, @imgly/background-removal) - site ab
+#    112 tools ki hai, sitemap 160 URLs ka hai.
+#  * 9 tools HATA diye gaye hain: daily-advice-generator,
+#    random-joke-generator, dog-cat-facts, anime-quote-finder,
+#    poetry-finder, morse-code-translator,
+#    roman-numeral-converter, harry-potter-finder aur
+#    random-picker. In ki koi .html file is pack mein NAHI
+#    hai, is liye Section 2.1/2.2 ki generic rewrite +
+#    real-404 in ke saaf URLs par asal 404 degi.
+#    (Fun Fact Generator maujood hai - hataya NAHI gaya.
+#    Morse Code aur Roman Numeral ke BLOG articles
+#    /blog/<slug> par barkarar hain - wo 40 blog slugs
+#    mein shamil hain.)
+#  * Section 2 ke comment mein maujooda allowlist (112 tool
+#    slugs + 40 blog slugs) likh di gayi hai - rewrite
+#    generic hai, lekin allowlist ab bilkul current hai.
+#  * Background Remover page ke FAQ theek kiye gaye hain:
+#    ab bilkul 3 sawal hain (visible FAQ aur FAQPage schema
+#    dono mein), jo tool-seo.json ke 3 FAQs se match karte
+#    hain.
+#  * Category counts har page par ab kul 112 bante hain
+#    (Text 10, Calculators 17, Converters 10, Generators
+#    12, YouTube 5, Image & Daily Use 14, SEO 7, PDF 10,
+#    Islamic & Everyday 7, Live Lookup 14, Fun &
+#    Inspiration 6).
+#  * Pack v32 refresh: Background Remover ke After-preview
+#    ka toota-icon fix - result aane se pehle After image
+#    hidden rehti hai aur us jagah "Result yahan dikhega"
+#    placeholder nazar aata hai; result aate hi image
+#    placeholder ki jagah le leti hai. Isi fix ki wajah se
+#    version stamp pichhle version se badh kar ?v=50 ho
+#    gaya hai.
+#  * Site ka version stamp pack v32 ke saath ?v=50 aur
+#    service worker toolmater-v50 hai.
+# Is v16 update mein khaas (pack v30 - SEOptimer audit fixes):
+#  * Nayi branded 404.html is pack mein shamil hai aur
+#    ErrorDocument line ab "ErrorDocument 404 /404.html" hai -
+#    purani plain-text wali ErrorDocument khatam kar di gayi
+#    hai. Jo URL kisi asal page se match nahi karta, use asal
+#    404 status ke saath yahi branded page milta hai (homepage,
+#    blog aur mashhoor tools ke links ke saath). 404.html par
+#    "noindex, follow" hai aur wo sitemap.xml mein NAHI hai.
+#  * Render-blocking fix (audit HIGH) HTML mein hai (v45):
+#    kisi page ke <head> mein ab koi <link rel="stylesheet">
+#    nahi - site.css sirf preload se async load hoti hai,
+#    critical CSS inline hai, tamam JS defer hai. Is ke liye
+#    .htaccess mein koi tabdeeli nahi chahiye thi.
+#  * CDN (audit MEDIUM): Section 5 mein HTML ki Cache-Control
+#    ab "public, max-age=0, must-revalidate" hai - purani
+#    "no-cache, no-store" HTML rule Hostinger CDN ko pages
+#    cache karne se rokti thi; ab edge pages store karke har
+#    dafa revalidate karega. Versioned assets ki immutable
+#    1-saal wali rule waisi hi hai. NOTE: CDN ka poora faida
+#    tab milega jab hPanel -> Cache Manager mein
+#    "Automatic cache" ON ho (ye toggle sirf hPanel se hota
+#    hai, code se nahi).
+#  * Site ka version stamp pack v30 ke saath ?v=45 aur
+#    service worker toolmater-v45 hai.
+# Is v15 update mein khaas (pack v29 - MULTI-PAGE CONVERSION):
+#  * Site ab single-page (SPA) NAHI rahi: har route ka apna
+#    asal static HTML page hai - 168 pages (homepage + 120
+#    tools + blog index + 40 blog articles + 4 company pages
+#    + 2 offers), har page ka apna title, meta description,
+#    headings, FAQ aur self-referencing canonical HTML mein
+#    pehle se likha hua hai.
+#  * Section 2.1 ki purani SPA allowlist (jo har slug ko
+#    index.html par bhejti thi) KHATAM kar di gayi hai. Us
+#    ki jagah multi-page rewrite block hai: /<slug> ->
+#    /<slug>.html, /blog -> blog.html, /blog/<slug> ->
+#    blog/<slug>.html - internal rewrite, koi redirect nahi,
+#    HTTP 200, URL waisa hi rehta hai. music-ai-free-offer
+#    alias barkarar hai.
+#  * Real-404 rule (Section 2.2) barkarar hai: jis slug ki
+#    asal .html file maujood nahi, use asal 404 milta hai.
+#  * Section 5C ka canonical Link header barkarar hai - ab
+#    wo har page ke apne HTML canonical se bilkul match
+#    karta hai. Baaki sab (compression, caching, security
+#    headers, MIME types, markdown negotiation) v14 jaisa
+#    hi hai.
+#  * Site ka version stamp us waqt ke pack ke saath
+#    update hua tha (maujooda stamp upar v16 block mein hai).
+# Is v14 update mein khaas (pack v23 - canonical Link header):
+#  * Nayi Section 5C shamil hai: har extension-less route par
+#    self-referencing canonical HTTP Link header (mod_headers) -
+#    assets/htaccess-agent.txt ki Section 8 wali fix. Ye un
+#    audit crawlers ke liye hai jo JavaScript render NAHI karte
+#    aur raw HTML mein homepage wali canonical dekh kar
+#    "Canonicals: Canonicalised" (High) report karte thay.
+#    Homepage ('/' aur '/index.html') aur file URLs (jin mein
+#    dot ho - .txt, .xml, .ico, assets waghera) is rule se
+#    excluded hain. Baaki sab v13 jaisa hi hai: 168 routes ki
+#    allowlist (120 tools + 40 blog articles) aur real-404
+#    rule barkarar. Site ka version stamp pack v23 ke saath
+#    ?v=36 aur service worker toolmater-v36 hai.
+# Is v13 update mein khaas (pack v19 - SEO batch + blog 40):
+#  * Section 2.1 allowlist dobara bani hai - ab 168 asal
+#    routes hain: 127 top-level slugs (120 tools + 4 pages +
+#    3 offers, jin mein muse-ai-free-offer ka purana alias
+#    music-ai-free-offer bhi hai) + /blog + 40 blog articles
+#    (/blog/<slug>), aur aakhir mein real-404 rule barkarar
+#    hai. Allowlist ke tamam blog slugs blog.js ke asal
+#    BLOGPOSTS data se aik aik karke verify kiye hue hain.
+#  * Duplicate tools merge ho gaye hain, is liye 3 purane
+#    slugs allowlist se HATAYE gaye hain: image-tools,
+#    base64-url-encoder aur bmi-calorie-calculator - in ke
+#    saaf URL ab asal 404 denge. Merge shuda asal slugs ye
+#    hain: image-compressor (compress + resize),
+#    base64 (Base64 + URL + file) aur bmi-calculator
+#    (BMI + BMR + calories).
+#  * 3 naye tool slugs ADD hain: lorem-ipsum-generator,
+#    csv-to-json-converter aur password-strength-checker.
+#  * Blog 20 se 40 articles ho gaya hai - Group E mein 20
+#    naye article slugs ADD hain: word-counter,
+#    password-generator, qr-generator, currency-converter,
+#    percentage-calculator, age-calculator, bmi-calculator,
+#    image-compressor, base64, merge-pdf, unit-converter,
+#    emi-calculator, invoice-generator,
+#    keyword-density-checker, json-formatter, yt-thumbnail,
+#    weather-checker, compound-interest-calculator,
+#    gpa-calculator aur emoji-finder.
+#  * Pack v19 ke saath site ka version stamp ?v=32 aur
+#    service worker toolmater-v32 hai (blog repair ke sath
+#    bump hua - taake purana cached blog.js foran badle),
+#    aur index.html mein blog.js ab bhi app.js se PEHLE
+#    load hota hai (blog routing fix barkarar).
+# v2 ki tamam cheezein barkarar: Gzip/Brotli compression,
+# browser caching, clean URLs, single 301, security headers,
+# MIME types, sensitive-file blocks, PWA / sw.js rules.
+# Is v10 update mein khaas (pack v15 - teesri replacement batch):
+#  * Section 2.1 allowlist dobara bani hai - kul 107 slugs hi
+#    hain (100 tools + 4 pages + 3 offers), lekin 10 purane
+#    slugs HATAYE gaye hain: vin-decoder, iban-checker,
+#    kanye-quotes-generator, yes-no-oracle, daily-horoscope,
+#    free-pc-games-finder, f1-schedule, bible-verse-finder,
+#    instagram-image-resizer aur meme-generator. In tamam
+#    ke saaf URL ab asal 404 denge.
+#  * 10 naye slugs ADD hain: image-compressor,
+#    jpg-to-png-converter, whatsapp-link-generator,
+#    bmi-calorie-calculator, compound-interest-sip-calculator,
+#    color-palette-generator, base64-url-encoder,
+#    pomodoro-timer, love-calculator aur json-formatter.
+#    In ke saaf URL ab 200 denge. Social Media Tools
+#    category khatam hai - site ab 11 categories ki hai.
+#  * Service worker cache v24 hai aur har asset ?v=24 stamped
+#    hai - upload ke baad purani cached files khud saaf ho
+#    jayengi.
+# Is v11 update mein khaas (pack v16 - Phase 2: 20 naye tools + blog):
+#  * Section 2.1 allowlist ab 148 routes hai: 120 tools + 4 pages
+#    + 3 offers + /blog + 20 blog article routes (/blog/<slug>).
+#  * 20 naye tool slugs ADD hain: sleep-calculator,
+#    water-intake-calculator, ideal-weight-calculator,
+#    html-minifier, css-minifier, js-minifier, hash-generator,
+#    uuid-generator, username-generator,
+#    business-name-generator, countdown-timer,
+#    date-difference-calculator, gst-vat-calculator,
+#    time-calculator, typing-speed-test, morse-code-translator,
+#    roman-numeral-converter, color-gradient-generator,
+#    pregnancy-due-date-calculator aur fuel-cost-calculator.
+#  * Group E naya hai: 'blog' aur 'blog/<upar wale 20 slugs>'
+#    bhi index.html par jate hain - blog index aur tamam 20
+#    articles ke saaf URL ab 200 denge.
+#  * Service worker cache v26 hai aur har asset ?v=26 stamped
+#    hai - upload ke baad purani cached files khud saaf ho
+#    jayengi.
+# v6 ki cheez barkarar (5 live-API tools):
+#  * Section 2.1 mein paanch naye slugs add hain -
+#    'weather-checker' (Group D), 'english-dictionary' aur
+#    'crypto-price-checker' (Group A), 'mortgage-calculator'
+#    aur 'iban-checker' (Group B). In paanchon ke saaf URL
+#    (/weather-checker waghera) ab 200 denge, 404 nahi. Kul
+#    allowlist ab 87 slugs hai (80 tools + 4 pages + 3 offers).
+# Is v7 update mein khaas (baaki 20 naye tools):
+#  * Section 2.1 mein 20 naye slugs add hain - Group A:
+#    'bible-verse-finder', 'card-bin-checker',
+#    'cooking-converter', 'daily-advice-generator',
+#    'daily-inspiration-quotes', 'dog-cat-facts'; Group B:
+#    'emoji-finder', 'f1-schedule', 'football-scores',
+#    'free-icons-finder', 'ip-lookup', 'math-solver';
+#    Group C: 'poetry-finder', 'postal-code-lookup',
+#    'public-holidays-checker', 'quran-verse-finder',
+#    'random-joke-generator', 'sunrise-sunset'; Group D:
+#    'visa-checker', 'world-clock'. In tamam ke saaf URL
+#    ab 200 denge, 404 nahi. Kul allowlist ab 107 slugs
+#    hai (100 tools + 4 pages + 3 offers) - ToolMater ke
+#    100 tools mukammal.
+# Is v8 update mein khaas (fixed naye tools):
+#  * Allowlist v7 wali hi hai - 107 slugs, koi change nahi.
+#  * Pack v10 ke saath fixed renderers-11.js aata hai:
+#    Card BIN Checker ab HandyAPI se chalta hai (BINList
+#    sirf backup hai - woh free lookups par 403 deta tha),
+#    aur Public Holidays mein Pakistan ki chhuttiyan ab
+#    built-in list se aati hain (Nager.Date ke paas PK
+#    dataset hai hi nahi, woh 204 khaali jawab deta tha).
+#  * Service worker cache v13 hai - upload ke baad purani
+#    cached (tooti hui) files khud saaf ho jayengi.
+# Is v9 update mein khaas (pack v13 - 20 worldwide replacements):
+#  * Section 2.1 allowlist dobara bani hai - kul 107 slugs hi
+#    hain (100 tools + 4 pages + 3 offers), lekin 21 purane
+#    slugs HATAYE gaye hain: keyword-frequency-counter,
+#    sitemap-validator, hashtag-counter, facebook-post-counter,
+#    linkedin-post-preview, text-sorter, duplicate-line-remover,
+#    text-reverser, plot-size-calculator, instagram-bio-counter,
+#    youtube-tags-checker, youtube-description-formatter,
+#    daily-inspiration-quotes, math-solver, schema-generator,
+#    serp-preview, robots-txt-generator, url-slug-generator,
+#    open-graph-preview, tip-calculator aur
+#    matric-percentage-calculator (ye aakhri wala rename ho kar
+#    marks-percentage-calculator ban gaya hai). In tamam ke
+#    saaf URL ab asal 404 denge.
+#  * 21 naye slugs ADD hain: live-cricket-scores,
+#    prayer-times-finder, hijri-date-converter, live-gold-rate,
+#    remote-jobs-finder, url-shortener, game-deals-finder,
+#    meme-generator, daily-horoscope, live-radio-player,
+#    fun-fact-generator, anime-quote-finder,
+#    harry-potter-finder, email-validator, vin-decoder,
+#    recipe-finder, fake-data-generator, free-pc-games-finder,
+#    yes-no-oracle, kanye-quotes-generator aur
+#    marks-percentage-calculator. In ke saaf URL ab 200 denge.
+#  * Service worker cache v22 hai aur har asset ?v=22 stamped
+#    hai - upload ke baad purani cached files khud saaf ho
+#    jayengi.
+# v5 ki cheez barkarar (naya tool):
+#  * Section 2.1 Group A mein slug 'currency-converter' -
+#    Live Currency Converter (75th tool) ka saaf URL
+#    /currency-converter 200 deta hai, 404 nahi.
+# v4 ki cheezein barkarar (audit fix):
+#  * Section 2: Real 404 - SPA fallback ab sirf 107 asal
+#    tool/page/offer slugs par chalta hai; baaki har
+#    ghair-maujood URL asal 404 deta hai (audit: "Missing
+#    pages return a real 404").
+# v3 ki cheezein barkarar (agent-readiness audit fixes):
+#  * Section 2A: Markdown content negotiation - agent
+#    "Accept: text/markdown" bheje to homepage ki jagah
+#    /index.md serve hota hai (audit: "Serves Markdown
+#    when an agent asks for it").
+#  * Section 5B: Homepage par RFC 8288 Link header -
+#    llms.txt, Markdown alternate aur MCP server card
+#    (audit: "Homepage advertises resources via Link
+#    headers").
+# ZAROORI: index.md, llms.txt aur
+# .well-known/mcp/server-card.json bhi is file ke SATH
+# upload karein (neechay NOTES dekhein).
+# ============================================================
+
+# Do not show directory listings
+Options -Indexes -MultiViews
+
+# Default page + UTF-8
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+
+# ------------------------------------------------------------
+# 1) ONE redirect only: http -> https AND www -> non-www
+#    (ek hi 301 redirect, chain nahi - TTFB kam rehta hai)
+# ------------------------------------------------------------
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.toolmater\.com$ [NC]
+RewriteRule ^(.*)$ https://toolmater.com/$1 [L,R=301]
+
+# ------------------------------------------------------------
+# 2A) HOMEPAGE MARKER + MARKDOWN CONTENT NEGOTIATION
+#     [Audit fixes: "Serves Markdown when an agent asks
+#      for it" + "Homepage advertises resources via
+#      Link headers"]
+#     Ye section Section 2 (multi-page rewrites) se PEHLE hai,
+#     taake negotiation rewrites se pehle faisla ho jaye.
+#
+#     Homepage marker ki imaandari wali baat: mod_headers
+#     '/' ko seedha match NAHI kar sakta - FilesMatch sirf
+#     file ke naam dekhta hai, aur homepage bhi andar se
+#     index.html file hi hai (doosre pages par homepage
+#     wala Link header lagana ghalat hota). Is liye env var
+#     do tareeqon se set hota hai, dono sirf asal homepage
+#     ('/' ya '/index.html') par:
+#       1) SetEnvIf - asal Request_URI par (query string
+#          wali homepage is se reh sakti hai), aur
+#       2) RewriteRule ka E flag - URL path par, jo query
+#          string wali homepage ko bhi cover karta hai.
+#     Section 5B ka Link header isi env var par chalta hai.
+# ------------------------------------------------------------
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(index\.html)?$" TOOLMATER_HOMEPAGE=1
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  # Homepage marker (koi rewrite nahi, sirf env var)
+  RewriteRule ^(index\.html)?$ - [E=TOOLMATER_HOMEPAGE:1]
+
+  # Markdown negotiation: GET/HEAD homepage request jiska
+  # Accept header text/markdown ya text/x-markdown rakhta
+  # ho (koi bhi q value - aik hi regex hai, koi OR-flag
+  # nahi jo mukhtalif condition types ko milaye) AUR /index.md
+  # asal mein maujood ho, to andar hi andar /index.md
+  # serve ho jata hai. index.md na ho to koi rewrite nahi
+  # hota - HTML waisa hi milta hai, na 404 na 500.
+  # [L] is liye ke is ke baad multi-page rewrites na chalein.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{HTTP_ACCEPT} text/(x-)?markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/index.md -f
+  RewriteRule ^(index\.html)?$ /index.md [L,T=text/markdown]
+</IfModule>
+
+# ------------------------------------------------------------
+# 2) Clean URLs (multi-page) + REAL 404  [v15 - multi-page]
+#    [Audit fix: "Missing pages return a real 404" -
+#     ghair-maujood URL par 404 ya 410 aana chahiye, kyunke
+#     agents 200 ko "ye page maujood hai" samajhte hain]
+#
+#    v15 (multi-page conversion): site ab SPA nahi hai. Har
+#    route ki apni asal static HTML file hai:
+#      * index.html            -> /
+#      * 132 tool pages        -> /<tool-slug>
+#      * blog.html             -> /blog
+#      * blog/<slug>.html      -> /blog/<slug>   (40 articles)
+#      * 4 company pages: about-us, contact-us,
+#        privacy-policy, disclaimer
+#      * 2 offers: hosting-offer, muse-ai-free-offer
+#        (purana alias music-ai-free-offer bhi chalta hai)
+#    Section 2.1 ke rewrites har saaf URL ko us ki asal file
+#    se jodte hain - internal rewrite, koi redirect nahi,
+#    HTTP 200, URL waisa hi rehta hai. Jis slug ki file
+#    maujood nahi, use Section 2.2 mein foran asal 404
+#    milta hai - chahe us mein extension ho ya na ho, aik
+#    segment ho ya zyada.
+#    Asli files (index.html, tamam *.html pages, sw.js,
+#    robots.txt, sitemap.xml, llms.txt, index.md,
+#    server-card.json, assets ke andar ki tamam files)
+#    !-f / !-d sharton ki wajah se in rules se bilkul
+#    mutasir NAHI hoti - wo seedha apni file se milti hain.
+#    MAUJOODA ALLOWLIST (v20 - pack v39): generic rewrite
+#    sirf un slugs ko serve karti hai jin ki asal .html
+#    file maujood ho; baaki har slug ko Section 2.2 mein
+#    asal 404 milta hai. Maujooda slugs ye hain:
+#    TOOL SLUGS (169):
+#    age-calculator, average-calculator, background-remover,
+#    barcode-generator, base64, binary-to-text,
+#    bmi-calculator, bold-text-generator, business-name-generator,
+#    case-converter, citation-generator, color-converter,
+#    color-gradient-generator, color-palette-generator, compound-interest-calculator,
+#    compress-pdf, cost-per-impression-calculator, countdown-timer,
+#    crypto-price-checker, css-minifier, csv-to-json-converter,
+#    currency-converter, date-difference-calculator, discount-calculator,
+#    electricity-bill-calculator, email-validator, emi-calculator,
+#    emoji-finder, english-dictionary, excel-to-pdf,
+#    fake-data-generator, favicon-generator, final-grade-calculator,
+#    fixed-deposit-calculator, football-scores, free-icons-finder,
+#    freelancer-rate-calculator, fuel-cost-calculator, fun-fact-generator,
+#    gpa-calculator, gst-vat-calculator, hash-generator,
+#    hashtag-generator, heic-to-jpg, hijri-date-converter,
+#    htaccess-generator, html-minifier, ideal-weight-calculator,
+#    image-compressor, image-cropper, image-format-converter,
+#    image-to-text, invoice-generator, ip-lookup,
+#    islamic-inheritance-calculator, jpg-to-pdf, jpg-to-png-converter,
+#    js-minifier, json-formatter, keyword-density-checker,
+#    keyword-ideas-generator, live-cricket-scores, live-gold-rate,
+#    lorem-ipsum-generator, love-calculator, marks-percentage-calculator,
+#    math-solver, meme-generator, merge-pdf,
+#    meta-tag-analyzer, meta-tag-generator, morse-code-translator,
+#    mortgage-calculator, notes-todo, open-graph-checker,
+#    open-graph-preview, password-generator, password-strength-checker,
+#    paypal-fee-calculator, pdf-compare, pdf-crop-pages,
+#    pdf-editor, pdf-form-filler, pdf-header-footer,
+#    pdf-lock, pdf-metadata-editor, pdf-ocr,
+#    pdf-page-numbers, pdf-page-remover, pdf-page-reorder,
+#    pdf-rotate, pdf-signer, pdf-text-extractor,
+#    pdf-to-excel, pdf-to-jpg, pdf-to-png,
+#    pdf-to-ppt, pdf-to-word, pdf-unlocker,
+#    pdf-watermark, percentage-calculator, period-calculator,
+#    png-to-ico, png-to-jpg, png-to-pdf,
+#    pomodoro-timer, postal-code-lookup, ppt-to-pdf,
+#    prayer-times-finder, pregnancy-due-date-calculator, profit-margin-calculator,
+#    property-area-converter, public-holidays-checker, qr-code-scanner,
+#    qr-generator, quran-verse-finder, readability-checker,
+#    regex-tester, remote-jobs-finder, resume-builder,
+#    robots-txt-generator, roman-numeral-converter, salary-calculator,
+#    savings-goal-calculator, schema-markup-generator, screen-recorder,
+#    seo-title-checker, serp-preview, simple-interest-calculator,
+#    sitemap-generator, sleep-calculator, sleep-schedule-by-age,
+#    social-media-image-resizer, speech-to-text, spell-checker,
+#    split-bill-calculator, split-pdf, text-diff,
+#    text-to-speech, time-calculator, timezone-converter,
+#    tiny-text-generator, tip-calculator, typing-speed-test,
+#    unit-converter, unix-timestamp-converter, upwork-fiverr-fee-calculator,
+#    urdu-roman-converter, url-encoder-decoder, url-shortener,
+#    url-slug-generator, username-generator, visa-checker,
+#    voice-recorder, water-intake-calculator, weather-checker,
+#    whatsapp-link-generator, word-counter, word-to-pdf,
+#    youtube-character-counter, youtube-description-generator, youtube-hashtag-generator,
+#    youtube-title-generator, youtube-video-tags-generator, yt-checker,
+#    yt-embed, yt-id-extractor, yt-thumbnail,
+#    zakat-calculator
+#    BLOG SLUGS (44, /blog/<slug>):
+#    age-calculator, base64, bmi-calculator,
+#    business-name-generator, color-gradient-generator, compound-interest-calculator,
+#    countdown-timer, css-minifier, currency-converter,
+#    date-difference-calculator, emi-calculator, emoji-finder,
+#    fuel-cost-calculator, gpa-calculator, gst-vat-calculator,
+#    hash-generator, how-to-compress-pdf, how-to-convert-jpg-to-pdf,
+#    how-to-create-qr-code, html-minifier, ideal-weight-calculator,
+#    image-compressor, invoice-generator, js-minifier,
+#    json-formatter, keyword-density-checker, merge-pdf,
+#    morse-code-translator, password-generator, percentage-calculator,
+#    pregnancy-due-date-calculator, roman-numeral-converter, sleep-calculator,
+#    sleep-schedule-by-age, time-calculator, toolmater-vs-ilovepdf,
+#    toolmater-vs-smallpdf, typing-speed-test, unit-converter,
+#    username-generator, water-intake-calculator, weather-checker,
+#    word-counter, yt-thumbnail
+#    NOTE: Naya tool ya page add ho to sirf us ki .html
+#    file add karni hai - koi allowlist update nahi
+#    chahiye, generic rewrite khud usay sambhal lega.
+# ------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# 2.1) Multi-page rewrites: saaf URL -> us ki asal .html file
+# Muse AI offer alias (wahi page jo muse-ai-free-offer.html hai)
+RewriteRule ^music-ai-free-offer$ muse-ai-free-offer.html [L]
+
+# Blog index aur blog articles
+RewriteRule ^blog/qr-generator$ /blog/how-to-create-qr-code [R=301,L]
+RewriteRule ^compound-interest-sip-calculator$ /compound-interest-calculator [R=301,L]
+RewriteRule ^blog$ blog.html [L]
+RewriteRule ^blog/([a-z0-9-]+)$ blog/$1.html [L]
+
+# Tools, company pages aur offers: /<slug> -> /<slug>.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+
+# 2.2) Baaki tamam ghair-maujood URLs -> ASAL 404
+#      Ye rule Section 2.1 ke BAAD hai: jo URL asal page
+#      bhi nahi aur asal file/directory bhi nahi, wo ab
+#      404 status ke saath ruk jata hai - upar wali
+#      ErrorDocument line usi 404 par branded 404.html
+#      page dikhati hai (ErrorDocument khud index.html ki
+#      taraf NAHI hai, warna 404 kabhi saaf nazar hi na
+#      aata). Extension wale ghair-maujood URLs (masalan
+#      koi purani image file) bhi yahin cover hain.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ - [R=404,L]
+
+# ------------------------------------------------------------
+# 3) COMPRESSION - Gzip + Brotli  [GTmetrix fix]
+#    GTmetrix/YSlow "Compress components with gzip" (B 89)
+#    isi section se theek hota hai: tamam text-based files
+#    (HTML, CSS, JS, JSON, XML, SVG) server se compressed
+#    bhejti hain - size taqreeban 70% kam.
+# ------------------------------------------------------------
+
+# 3a) Brotli - agar server par available ho (gzip se behtar)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/markdown text/css text/javascript application/javascript application/x-javascript text/ecmascript application/ecmascript application/json application/ld+json application/manifest+json image/svg+xml text/xml application/xml application/rss+xml application/atom+xml application/xhtml+xml font/ttf font/otf application/x-font-ttf
+</IfModule>
+
+# 3b) Gzip (mod_deflate) - har Apache hosting par kaam karta hai
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/css text/javascript application/javascript application/x-javascript text/ecmascript application/ecmascript application/json application/ld+json application/manifest+json image/svg+xml text/xml application/xml application/rss+xml application/atom+xml application/xhtml+xml font/ttf font/otf application/x-font-ttf text/x-component
+
+  # Compression level 6 = size aur CPU ka behtreen balance
+  DeflateCompressionLevel 6
+
+  # Pehle se compressed files ko dobara compress NA karein
+  # (images, PDF, zip waghera par gzip ulta slow karta hai)
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|avif|zip|gz|pdf|mp4|mp3|woff2?)$ no-gzip dont-vary
+
+  # Purane browsers ke liye workaround
+  BrowserMatch ^Mozilla/4 gzip-only-text/html
+  BrowserMatch ^Mozilla/4\.0[678] no-gzip
+  BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+
+  # Proxy/cache ke liye sahi Vary header
+  <IfModule mod_headers.c>
+    Header append Vary Accept-Encoding
+  </IfModule>
+</IfModule>
+
+# Note: Agar kisi hosting par mod_deflate off ho to gzip
+# .htaccess se on NAHI ho sakta - cPanel > Optimize Website
+# > Compress All Content on karein (neechay NOTES dekhein).
+
+# ------------------------------------------------------------
+# 4) Browser caching (Expires)
+#    Static files 1 saal cache, HTML bilkul cache nahi
+#    (HTML no-cache is liye ke har upload foran nazar aaye)
+# ------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+
+  # HTML - kabhi cache nahi (nayi upload foran live)
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Markdown (index.md) - HTML ki tarah foran refresh
+  ExpiresByType text/markdown "access plus 0 seconds"
+
+  # CSS / JavaScript - 1 saal
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Data - JSON foran refresh, lekin sitemap/robots 1 din
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/ld+json "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
+
+  # Images / icons / fonts - 1 saal
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+</IfModule>
+
+# ------------------------------------------------------------
+# 5) Cache-Control headers (Expires ke sath double faida)
+# ------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Static assets - 1 saal, immutable (ye pehle, taake neechay
+  # wale khaas rules isay sw.js ke liye override kar saken)
+  <FilesMatch "\.(css|js|mjs|png|jpg|jpeg|gif|webp|avif|svg|ico|woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML - CDN-friendly revalidation [v16]
+  # (purani "no-cache, no-store" rule Hostinger CDN ko pages
+  # cache karne se rokti thi; ab edge store karke har dafa
+  # revalidate karta hai - content fresh rehta hai aur CDN
+  # audit item bhi clear hone mein madad milti hai.)
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # PWA manifest - short cache
+  <FilesMatch "^manifest\.json$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  # Service Worker - kabhi cache nahi (warna purana SW atak jata hai)
+  # Ye rule static-assets ke BAAD hai taake is ka no-cache jeetay
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </FilesMatch>
+
+  # ----------------------------------------------------------
+  # 5B) Homepage Link header (RFC 8288) + index.md canonical
+  #     [Audit fix: "Homepage advertises resources via
+  #      Link headers"]
+  #     'append' jaan-boojh kar hai: Section 3 mein
+  #     mod_deflate pehle se "Header append Vary" chala
+  #     raha hai - 'set' usay mita sakta tha. Yahan Link
+  #     bhi append hai aur Vary mein Accept bhi append se
+  #     judta hai, taake caches ko pata ho ke homepage ka
+  #     jawab Accept header par depend karta hai
+  #     (Section 2A ki Markdown negotiation ki wajah se).
+  #     Ye header sirf asal homepage par lagta hai - env
+  #     var Section 2A mein sirf '/' aur '/index.html'
+  #     par set hota hai, tool pages par nahi.
+  # ----------------------------------------------------------
+  Header append Link "<https://toolmater.com/llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", <https://toolmater.com/index.md>; rel=\"alternate\"; type=\"text/markdown\", <https://toolmater.com/.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\"" env=TOOLMATER_HOMEPAGE
+  Header append Vary Accept env=TOOLMATER_HOMEPAGE
+
+  # Markdown file - chahe seedha /index.md khule ya
+  # Section 2A se rewrite ho kar aaye: poora Content-Type
+  # (charset ke sath) aur canonical Link homepage ki taraf
+  <FilesMatch "^index\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header append Link "<https://toolmater.com/>; rel=\"canonical\""
+  </FilesMatch>
+
+  # ----------------------------------------------------------
+  # 6) Security headers (Best Practices score ke liye bhi)
+  # ----------------------------------------------------------
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header set X-Permitted-Cross-Domain-Policies "none"
+  # HSTS - sirf HTTPS par, 1 saal (browser ko yaad rehta hai,
+  # agli dafa redirect ki zaroorat hi nahi = TTFB aur kam)
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# ------------------------------------------------------------
+# 5C) Per-route canonical Link header  [v14 - pack v23,
+#     v15 mein barkarar]
+#     [Audit fix: "Canonicals: Canonicalised" (High) - sirf
+#      un crawlers ke liye jo JavaScript render nahi karte]
+#     Multi-page site mein har page ke HTML mein us ka apna
+#     self-referencing canonical pehle se likha hai. Ye rule
+#     har extension-less route ke jawab mein usi route ki
+#     canonical Link header bhi bhejta hai, jo ab page ke
+#     HTML canonical se bilkul match karti hai - raw-HTML
+#     crawlers ke liye doosra saboot.
+#     Homepage excluded hai (us ki HTML canonical pehle hi
+#     self-referencing hai) aur file URLs (jin mein dot ho)
+#     bhi excluded hain. Ye block assets/htaccess-agent.txt
+#     ki Section 8 se liya gaya tha aur v15 mein bhi waisa
+#     hi barkarar hai (agent file ki Section 9 ki hidayat).
+# ------------------------------------------------------------
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} != '/' && %{REQUEST_URI} != '/index.html' && %{REQUEST_URI} !~ /\./">
+    Header set Link "<https://toolmater.com%{REQUEST_URI}e>; rel=\"canonical\""
+  </If>
+</IfModule>
+
+# ------------------------------------------------------------
+# 7) Sahi MIME types
+# ------------------------------------------------------------
+AddType application/javascript .js
+AddType application/javascript .mjs
+AddType application/manifest+json .json
+AddType text/markdown .md
+AddType image/svg+xml .svg
+AddType image/avif .avif
+AddType font/woff2 .woff2
+AddType font/woff .woff
+
+# ------------------------------------------------------------
+# 8) Hassas files ki hifazat (browser se khul nahi sakti)
+# ------------------------------------------------------------
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(bak|old|log|sql|md|ini|conf|dist)$">
+  Require all denied
+</FilesMatch>
+
+# Exception: sirf /index.md public hai - Section 2A ki
+# Markdown negotiation isi file ko serve karti hai.
+# Ye block upar wale FilesMatch ke BAAD hai taake is ka
+# grant is aik file ke liye us deny ko override kare;
+# baaki tamam .md files blocked hi rehti hain.
+<Files "index.md">
+  Require all granted
+</Files>
+
+<FilesMatch "^\.git">
+  Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------
+# NOTES:
+# * GZIP CHECK: Is file ko public_html mein upload karne ke
+#   baad GTmetrix dobara run karein - "Compress components
+#   with gzip" grade B (89) se A hona chahiye. Agar phir bhi
+#   na badle to hosting par mod_deflate off hai: cPanel >
+#   "Optimize Website" > "Compress All Content" on karein,
+#   ya hosting support se mod_deflate enable karwayein -
+#   ye .htaccess se aage server ki setting hai.
+# * TTFB: Ye file response ko jitna ho sake tez karti hai -
+#   compression, caching aur single redirect. Agar is ke
+#   baad bhi TTFB 600ms se upar rahe to wo hosting server ki
+#   speed hai: Cloudflare free CDN sab se bara faida dega.
+# * Har nayi index.html upload ke baad agar Cloudflare ho to
+#   us mein Purge Cache zaroor karein, aur sw.js hamesha
+#   public_html ke root mein rakhein (assets/ ke andar nahi)
+#   taake PWA offline caching poori site par kaam kare.
+# * MARKDOWN TEST (v3): curl -H "Accept: text/markdown"
+#   https://toolmater.com/ - jawab Content-Type:
+#   text/markdown ke sath index.md ka content hona chahiye.
+#   Baghair is header ke wahi URL aam HTML dega, aur
+#   https://toolmater.com/index.md seedha bhi khulta hai
+#   (us par canonical Link homepage ki taraf hota hai).
+# * LINK HEADER TEST (v3): curl -I https://toolmater.com/
+#   - Link: header mein teeno cheezein nazar aani chahiye:
+#   llms.txt (rel="llms-txt"), index.md (rel="alternate",
+#   text/markdown) aur .well-known/mcp/server-card.json
+#   (rel="describedby").
+# * 100-TOOL TEST (v9): curl -I
+#   https://toolmater.com/live-cricket-scores - jawab 200
+#   hona chahiye; baaki naye slugs (prayer-times-finder,
+#   marks-percentage-calculator waghera) bhi 200 hi denge,
+#   aur retire shuda slug (masalan /math-solver ya
+#   /matric-percentage-calculator) par 404 aana chahiye.
+# * PACK v15 TEST (v10): curl -I
+#   https://toolmater.com/image-compressor - jawab 200
+#   hona chahiye; baaki naye slugs (jpg-to-png-converter,
+#   whatsapp-link-generator, bmi-calorie-calculator,
+#   compound-interest-sip-calculator,
+#   color-palette-generator, base64-url-encoder,
+#   pomodoro-timer, love-calculator, json-formatter) bhi
+#   200 hi denge, aur retire shuda slug (masalan
+#   /vin-decoder, /iban-checker ya /meme-generator) par
+#   404 aana chahiye.
+# * REAL 404 TEST (v4): curl -I
+#   https://toolmater.com/yeh-page-bilkul-nahi-hai-123 -
+#   jawab "404" hona chahiye (v3 tak yahan 200 aata tha).
+#   Aur curl -I https://toolmater.com/word-counter -
+#   jawab 200 hona chahiye: asal tool ka saaf URL ab us ki
+#   apni word-counter.html file serve karta hai. Homepage, /about-us,
+#   /hosting-offer aur /muse-ai-free-offer bhi 200 hi
+#   rehne chahiye, aur asli files (robots.txt waghera)
+#   bhi wese hi milengi.
+# * ZAROORI (v3): index.md, llms.txt aur
+#   .well-known/mcp/server-card.json is .htaccess ke SATH
+#   upload karein. index.md na ho to negotiation khud-ba-
+#   khud HTML par rehti hai (koi error nahi), lekin Link
+#   header un files ki taraf ishara karta rahega - is
+#   liye teeno files ke baghair audit ke ye do points
+#   (Markdown + Link header) pure nahi honge.
+# * HOSTING NOTE (v3): Naye Link/Content-Type headers
+#   mod_headers par aur negotiation mod_rewrite par hai -
+#   dono IfModule sections mein lipe hue hain jahan mumkin tha,
+#   taake kisi host par koi module na ho to bhi file load
+#   ho jaye aur baaki site chalti rahe (negotiation ke
+#   liye wahi mod_rewrite chahiye jo v2 ki 301 redirect
+#   aur multi-page rewrites pehle se istemal karte hain).
+# * PACK v19 TEST (v13): curl -I
+#   https://toolmater.com/blog/emoji-finder - jawab 200
+#   hona chahiye (40 blog articles ka aakhri slug);
+#   https://toolmater.com/lorem-ipsum-generator,
+#   /csv-to-json-converter aur /password-strength-checker
+#   bhi 200 denge, aur merge ke baad retire shuda slug
+#   (masalan /image-tools, /base64-url-encoder ya
+#   /bmi-calorie-calculator) par 404 aana chahiye.
+# ------------------------------------------------------------
+# * CANONICAL LINK TEST (v14): curl -sI
+#   https://toolmater.com/word-counter - jawab ke Link
+#   header mein <https://toolmater.com/word-counter>;
+#   rel="canonical" hona chahiye. Homepage
+#   (https://toolmater.com/) par ye canonical Link NAHI
+#   aana chahiye (wo excluded hai), aur robots.txt jaisi
+#   file URLs par bhi nahi.
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# * MULTI-PAGE TEST (v15): curl -s
+#   https://toolmater.com/word-counter - page source mein
+#   Word Counter ka apna <title> aur canonical
+#   <https://toolmater.com/word-counter> hona chahiye
+#   (homepage wala nahi), jawab 200. Aur
+#   https://toolmater.com/blog/word-counter par blog
+#   article ka apna title/canonical hona chahiye.
+#   Ghair-maujood slug par 404 hi aana chahiye.
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# * PACK v32 TEST (v17): curl -I
+#   https://toolmater.com/background-remover - jawab 200
+#   hona chahiye. Photo select karne par After ki jagah
+#   "Result yahan dikhega" placeholder aana chahiye (toota
+#   icon NAHI), aur Remove Background dabane par result
+#   usi jagah par nazar aaye. Hataye gaye slugs (masalan
+#   /daily-advice-generator, /morse-code-translator ya
+#   /random-picker) par asal 404 aana chahiye, lekin
+#   /blog/morse-code-translator (blog article) 200 hi
+#   rahega. /fun-fact-generator bhi 200 rahega.
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+# * PACK v33 TEST (v18): curl -I
+#   https://toolmater.com/simple-interest-calculator - jawab
+#   200 hona chahiye; /salary-calculator, /math-solver,
+#   /background-remover, /pdf-signer aur /qr-code-scanner
+#   bhi 200 denge. Hataye gaye slugs (masalan
+#   /card-bin-checker, /tasbih-counter ya /url-encoder)
+#   par asal 404 aana chahiye. /blog/morse-code-translator
+#   (blog article) 200 hi rahega.
+# ------------------------------------------------------------

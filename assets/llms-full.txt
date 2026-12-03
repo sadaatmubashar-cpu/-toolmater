@@ -1,0 +1,198 @@
+# ToolMater — Extended Site Guide (llms-full.txt)
+
+> ToolMater (https://toolmater.com/) offers 169 free online tools in 11 categories — Text Tools, Calculators, Converters, Generators, YouTube Tools, Image & Daily Use Tools, SEO Tools, PDF Tools, Islamic & Everyday Tools, Live Lookup Tools and Fun & Inspiration Tools — plus 44 free blog guides. Every tool and guide is free and needs no sign-up or download. Almost every tool runs entirely in the visitor's browser; the live-lookup tools (weather, dictionary, crypto prices, mortgage, holidays, IP, Quran verses, football, cricket, emojis, icons, postal codes, prayer times, gold prices, remote jobs, fun facts, email validation) send only their lookup to their free public API, as their pages explain, and ToolMater itself collects nothing. Contact: support@toolmater.com. This is the extended companion to https://toolmater.com/llms.txt, served at https://toolmater.com/llms-full.txt.
+
+## Key facts
+
+- Multi-page static site: every tool and every blog guide has its own real page — for example https://toolmater.com/word-counter and https://toolmater.com/blog/word-counter — each with its own title, meta description, canonical URL, headings and FAQ written into the HTML, so no JavaScript is needed to read the content.
+- 169 free online tools in 11 categories — free forever, with no premium tier, no usage limits and no watermarks.
+- No sign-up and no downloads: every tool opens and runs in a web browser on a phone, tablet or computer.
+- Most tools run entirely in the visitor's browser, so user text, numbers, images and files never leave the device; only the live-lookup tools send their lookup to a free public API.
+- ToolMater can be installed as a web app from the browser, and the browser-based tools keep working offline after the first visit.
+- Contact: support@toolmater.com — replies within 24–48 hours on working days.
+
+## Key pages
+
+- [Homepage and all 169 tools](https://toolmater.com/): search, browse by category and open any tool.
+- [About Us](https://toolmater.com/about-us): what ToolMater is, its mission and how the tools are built.
+- [Contact Us](https://toolmater.com/contact-us): contact form and support email (support@toolmater.com); replies within 24–48 hours on working days.
+- [Privacy Policy](https://toolmater.com/privacy-policy): almost all tools run locally in the browser and ToolMater collects no tool data; the live-lookup tools send only their lookup to their free public API.
+- [Disclaimer](https://toolmater.com/disclaimer): tool results are for general use and are not professional advice.
+- [Terms & Conditions](https://toolmater.com/terms-and-conditions): the rules for using ToolMater — the 169 free tools are provided as is, your files and content stay yours, and the tools must not be used for anything illegal or harmful.
+
+## Special offers
+
+- [Unlimited Hosting with Free Domain — $20 instead of $133](https://toolmater.com/hosting-offer): unlimited websites, 50 GB NVMe storage, free domain and ecommerce for 1 year, free mailboxes for 1 year, daily backups, CDN and 24/7 expert support.
+- [Muse AI Free Offer](https://toolmater.com/muse-ai-free-offer): apply online for free; no payment is needed to apply.
+
+## WordPress Tools
+
+- [Premium Plugins](https://toolmater.com/premium-plugins): premium WordPress plugins with full details, features, FAQs and completely free downloads — AI Engine Pro, Elementor Pro, Yoast SEO Premium, Rank Math Pro, All in One SEO Pro, WooCommerce Subscriptions, WP Rocket, Wordfence Premium, UpdraftPlus Premium and AI Puffer.
+- [Premium Themes](https://toolmater.com/premium-themes): premium WordPress themes with live demos, details, FAQs and completely free downloads — Astra (+ Portfolio), Avada, BeTheme, The7, Enfold, Flatsome and WoodMart.
+- [Request a Plugin or Theme](https://toolmater.com/request-plugin-theme): ask ToolMater to add a WordPress plugin or theme; requests go to support@toolmater.com and added items are free to download.
+
+## Popular tools
+
+- [Word Counter](https://toolmater.com/word-counter): count words, characters, sentences and reading time.
+- [Regex Tester](https://toolmater.com/regex-tester): test regular expressions live with highlighted matches, capture groups and clear pattern errors.
+- [BMI Calculator](https://toolmater.com/bmi-calculator): Body Mass Index and healthy weight range.
+- [Age Calculator](https://toolmater.com/age-calculator): exact age in years, months and days.
+- [Password Generator](https://toolmater.com/password-generator): strong random passwords with custom length and symbols.
+- [QR Code Generator](https://toolmater.com/qr-generator): QR codes for links, text and Wi-Fi details.
+- [YouTube Thumbnail Downloader](https://toolmater.com/yt-thumbnail): download video thumbnails in HD and SD.
+- [Merge PDF](https://toolmater.com/merge-pdf): combine multiple PDFs into one, in the browser.
+- [PDF Signer](https://toolmater.com/pdf-signer): draw or type a signature, place it on a PDF page and download the signed PDF — the file is never uploaded.
+- [PDF to PNG Converter](https://toolmater.com/pdf-to-png): Convert PDF pages to lossless PNG images in your browser — convert all pages or a range you choose, and download one PNG per page. Your file is never uploaded.
+- [PNG to PDF Converter](https://toolmater.com/png-to-pdf): Convert PNG images into a single PDF in your browser — add one or more PNGs, reorder them, and download one PDF. Your images are never uploaded.
+- [PDF Unlocker](https://toolmater.com/pdf-unlocker): Remove the password from a PDF you own — enter the correct password and save an unprotected copy, in your browser. It cannot crack, guess or bypass passwords.
+- [PDF Page Reorder](https://toolmater.com/pdf-page-reorder): Reorder the pages of a PDF in your browser — drag pages or use the arrow buttons, check the thumbnails, then download the reordered PDF. Never uploaded.
+- [PDF Metadata Editor](https://toolmater.com/pdf-metadata-editor): View and edit a PDF's title, author, subject and keywords in your browser, then download the updated PDF. Your file is never uploaded.
+- [PDF Page Numbers](https://toolmater.com/pdf-page-numbers): Add page numbers to every page of a PDF in your browser — choose the position and format, such as 'Page 1 of 10', then download the numbered PDF.
+- [PDF Form Filler](https://toolmater.com/pdf-form-filler): Fill standard PDF form fields — text boxes, checkboxes, dropdowns and radio groups — in your browser and download the filled PDF. AcroForm only; XFA is not supported.
+- [PDF Crop Pages](https://toolmater.com/pdf-crop-pages): Crop PDF pages and trim margins in your browser — set the trims for all pages or a single page, then download the cropped PDF. Your file is never uploaded.
+- [PDF Header & Footer](https://toolmater.com/pdf-header-footer): Add header and footer text to every page of a PDF in your browser — your own wording, position and size — then download the updated PDF. Never uploaded.
+- [PDF Compare](https://toolmater.com/pdf-compare): Compare two PDFs by their extracted text in your browser and see the differences highlighted line by line. It compares text, not the visual layout.
+- [PDF to Word Converter](https://toolmater.com/pdf-to-word): Convert PDF to Word free — extract a PDF's text into an editable DOCX document in your browser. No uploads, no sign-up.
+- [Word to PDF Converter](https://toolmater.com/word-to-pdf): Convert Word to PDF free — turn a DOCX document into a clean PDF in your browser. Basic formatting, no uploads, no sign-up.
+- [PDF to Excel Converter](https://toolmater.com/pdf-to-excel): Convert PDF to Excel free — turn PDF tables into an editable XLSX spreadsheet in your browser using text positions. No uploads.
+- [PDF to PowerPoint Converter](https://toolmater.com/pdf-to-ppt): Convert PDF to PowerPoint free — one slide per PDF page with editable text boxes, made in your browser. No uploads, no sign-up.
+- [PowerPoint to PDF Converter](https://toolmater.com/ppt-to-pdf): Convert PowerPoint to PDF free — turn PPTX slides into a clean PDF in your browser, keeping slide text and pictures. No uploads.
+- [Excel to PDF Converter](https://toolmater.com/excel-to-pdf): Convert Excel to PDF free — turn XLSX spreadsheets into clean PDF tables in your browser. No uploads, no sign-up, files stay private.
+- [PDF Editor](https://toolmater.com/pdf-editor): Edit PDF free in your browser — add text, draw, highlight and sign PDF pages, then download the edited file. No uploads, no sign-up.
+- [PDF OCR](https://toolmater.com/pdf-ocr): OCR a PDF free in your browser — turn scanned PDF pages into selectable, searchable text with Tesseract OCR. No uploads, no sign-up.
+- [HEIC to JPG Converter](https://toolmater.com/heic-to-jpg): Convert HEIC to JPG free in your browser — turn iPhone HEIC photos into JPG images anyone can open. No uploads, no sign-up.
+- [PNG to ICO Converter](https://toolmater.com/png-to-ico): Convert PNG to ICO free in your browser — build a multi-size Windows icon file from any PNG, plus an SVG to PNG converter. No uploads.
+- [Meme Generator](https://toolmater.com/meme-generator): Make memes free in your browser — add top and bottom text to any image in the classic meme style and download the PNG. No uploads.
+- [Citation Generator](https://toolmater.com/citation-generator): Generate citations free in your browser — build APA 7 and MLA 9 references for books, journal articles and websites. No sign-up.
+- [Spell Checker](https://toolmater.com/spell-checker): Check spelling free in your browser — find misspelled words in any text and get one-click corrections from a real dictionary. No uploads.
+- [Average Calculator](https://toolmater.com/average-calculator): Calculate averages free — enter numbers and get the mean, median, mode, range, sum and more, instantly in your browser. No sign-up.
+- [PayPal Fee Calculator](https://toolmater.com/paypal-fee-calculator): Calculate PayPal fees free — see the fee and net amount for any payment, and what to charge so you receive the full amount. No sign-up.
+- [Cost Per Impression (CPM) Calculator](https://toolmater.com/cost-per-impression-calculator): Calculate CPM free — cost per thousand impressions for any ad campaign, plus budget and reach planners. Instant, in your browser.
+- [Binary to Text Converter](https://toolmater.com/binary-to-text): Convert binary to text free — decode binary code into readable text, and turn text back into binary, instantly in your browser.
+- [Bold Text Generator](https://toolmater.com/bold-text-generator): Generate bold text free — type once and copy bold, bold italic, script and other Unicode text styles for posts and bios. No sign-up.
+- [Tiny Text Generator](https://toolmater.com/tiny-text-generator): Generate tiny text free — turn words into superscript, small-caps and subscript mini text for bios, nicknames and comments. No sign-up.
+- [Countdown Timer](https://toolmater.com/countdown-timer): Set a countdown timer free — count down to any date and time with big, clear digits and an alarm when time runs out. No sign-up.
+- [Morse Code Translator](https://toolmater.com/morse-code-translator): Translate Morse code free — turn text into dots and dashes, decode Morse back to text, and listen to it played as beeps. No sign-up.
+- [Roman Numeral Converter](https://toolmater.com/roman-numeral-converter): Convert Roman numerals free — turn numbers into Roman numerals and Roman numerals back into numbers, instantly in your browser.
+- [Sleep Schedule by Age](https://toolmater.com/sleep-schedule-by-age): Find your sleep schedule by age free — recommended hours for babies, children, teens and adults, plus a bedtime planner. In your browser.
+- [YouTube Hashtag Generator](https://toolmater.com/youtube-hashtag-generator): Generate YouTube hashtags free — enter your video topic, pick a category and get up to 15 ready-to-paste hashtags for your description. No sign-up.
+- [YouTube Title Generator](https://toolmater.com/youtube-title-generator): Generate YouTube video title ideas free — type your topic, pick a style and get 10 template-based titles with character counts. No sign-up needed.
+- [YouTube Description Generator](https://toolmater.com/youtube-description-generator): Generate a YouTube video description free — topic, channel name and keywords become a full description with chapters and hashtags. No sign-up.
+- [YouTube Video Tags Generator](https://toolmater.com/youtube-video-tags-generator): Generate YouTube video tags free — your keyword becomes a ready-to-paste tag list with variations, counted against the 500-character limit.
+- [YouTube Character Counter](https://toolmater.com/youtube-character-counter): Count characters for YouTube free — check titles, descriptions, tags, comments and more against YouTube's real limits as you type. No sign-up.
+- [Meta Tag Analyzer](https://toolmater.com/meta-tag-analyzer): Analyze meta tags free — paste your page HTML and check its title, description, canonical, robots and Open Graph tags in your browser. No sign-up.
+- [Open Graph Checker](https://toolmater.com/open-graph-checker): Check Open Graph tags free — paste your HTML and validate og:title, og:description, og:image, og:url and Twitter Card tags in your browser.
+- [Keyword Ideas Generator](https://toolmater.com/keyword-ideas-generator): Generate keyword ideas free — combine seed words with best, free, how to, near me and more into long keyword lists in your browser. No sign-up.
+- [Water Intake Calculator](https://toolmater.com/water-intake-calculator): Calculate daily water intake free — enter your weight and activity level and get your daily water needs in litres, glasses and ounces. No sign-up.
+- [Image Cropper](https://toolmater.com/image-cropper): Crop images free online — upload a photo, drag the crop box to the area you want, and download the cropped PNG or JPG. No upload to a server.
+- [Period Calculator](https://toolmater.com/period-calculator): Period calculator free — enter your last period and cycle length to predict your next period, ovulation day and fertile window. No sign-up.
+- [Final Grade Calculator](https://toolmater.com/final-grade-calculator): Final grade calculator free — enter your current grade, the grade you want and your final exam's weight to see the score you need. No sign-up.
+- [Split Bill Calculator](https://toolmater.com/split-bill-calculator): Split bill calculator free — enter the bill, tip percentage and number of people to see the total and exactly what each person pays. No sign-up.
+- [URL Encoder / Decoder](https://toolmater.com/url-encoder-decoder): URL encoder and decoder free — encode URLs and URI components with percent-encoding, or decode them back, instantly in your browser. No sign-up.
+- [Unix Timestamp Converter](https://toolmater.com/unix-timestamp-converter): Unix timestamp converter free — convert epoch seconds or milliseconds to a human date and time, and dates back to timestamps. No sign-up.
+- [Timezone Converter](https://toolmater.com/timezone-converter): Timezone converter free — convert a date and time between time zones worldwide and see both times side by side, in your browser. No sign-up.
+- [Fixed Deposit Calculator](https://toolmater.com/fixed-deposit-calculator): Fixed deposit calculator free — enter principal, interest rate and tenure to see the maturity amount and interest earned on an FD. No sign-up.
+- [Schema Markup Generator](https://toolmater.com/schema-markup-generator): Generate JSON-LD structured data for FAQ, Article, Product, LocalBusiness, Organization, Breadcrumb and HowTo pages — copy or download the ready-to-paste code.
+- [Robots.txt Generator](https://toolmater.com/robots-txt-generator): Build a robots.txt file in your browser — allow or block crawlers, list disallowed paths, set a crawl-delay and add your sitemap URL, then copy or download the file.
+- [Google SERP Preview](https://toolmater.com/serp-preview): Preview how a page title, URL and meta description would look as a Google search result — desktop and mobile views, with live character counts.
+- [Open Graph Preview](https://toolmater.com/open-graph-preview): Preview how a shared link will look on Facebook, X and LinkedIn — enter a title, description and image URL and see all three share cards before you post.
+- [URL Slug Generator](https://toolmater.com/url-slug-generator): Turn a page title into a clean, SEO-friendly URL slug — lowercase and hyphenated, with accents, symbols and filler words removed. Copy your slug in one click.
+- [.htaccess Generator](https://toolmater.com/htaccess-generator): Generate .htaccess rules for Apache servers — 301 redirects, force HTTPS, www or non-www, browser caching, compression and custom error pages. Copy or download.
+- [Image Compressor & Resizer](https://toolmater.com/image-compressor): compress and resize JPG, PNG and WebP without uploads.
+- [PNG to JPG Converter](https://toolmater.com/png-to-jpg): convert PNG images to JPG in your browser with a quality slider and before/after file sizes — nothing uploaded.
+- [Background Remover](https://toolmater.com/background-remover): remove a photo background with on-device AI and download a transparent PNG — the image is never uploaded.
+- [Image to Text (OCR)](https://toolmater.com/image-to-text): extract text from JPG, PNG and WebP photos with OCR in the browser — the image is never uploaded.
+- [Social Media Image Resizer](https://toolmater.com/social-media-image-resizer): resize and crop a photo to exact Instagram, YouTube, LinkedIn, Facebook and X sizes, in the browser.
+- [Invoice Generator](https://toolmater.com/invoice-generator): professional invoices, downloadable as PDF.
+- [Zakat Calculator](https://toolmater.com/zakat-calculator): 2.5% Zakat on cash, gold, silver and business assets.
+- [Quran Verse Finder](https://toolmater.com/quran-verse-finder): any surah and ayah with Arabic text and English translation.
+- [Live Football Scores & Standings](https://toolmater.com/football-scores): live scores, fixtures and league tables.
+- [Visa / Entry Requirements Checker](https://toolmater.com/visa-checker): entry rules for 8 passports across 16 destinations (guide data, reviewed November 2026).
+
+- [Math Solver](https://toolmater.com/math-solver): Solve maths expressions and equations instantly — type anything from 2*(7-3) to sqrt(144) or sin(45 deg) and get the answer, with a history of your recent calculations.
+- [Freelancer Hourly Rate Calculator](https://toolmater.com/freelancer-rate-calculator): Work out the hourly rate you need to charge — enter your monthly expenses, the profit you want to keep and your billable hours, and get hourly, daily and per-project rates.
+- [Upwork & Fiverr Fee Calculator](https://toolmater.com/upwork-fiverr-fee-calculator): See exactly what Upwork (10%) or Fiverr (20%) takes from a project fee — enter the amount and instantly get the platform fee and your net earnings.
+- [Screen Recorder](https://toolmater.com/screen-recorder): Record your screen, a window or a browser tab right in your browser — no upload, no install. Stop the recording and download it as a WebM video.
+- [Hashtag Generator](https://toolmater.com/hashtag-generator): Generate ready-to-copy hashtags for Instagram, TikTok and more — pick a category like fitness, food or travel, add your own keyword, and copy the set in one click.
+- [Speech to Text](https://toolmater.com/speech-to-text): Turn your voice into text with live transcription in your browser — speak, watch the words appear, then copy the transcript or download it as a .txt file.
+- [QR Code Scanner](https://toolmater.com/qr-code-scanner): Scan a QR code from an image or your camera, right in your browser — upload a screenshot or photo, or point your camera, and see the decoded text or link. Never uploaded.
+- [Voice Recorder & Audio Cutter](https://toolmater.com/voice-recorder): Record your voice from the microphone and download it, or upload an audio file and trim it to the start and end points you choose — all in your browser, nothing uploaded.
+
+## Tool categories
+
+- [Text Tools (13 tools)](https://toolmater.com/): word counter, case converter, text diff checker, text to speech, readability checker, english dictionary, JSON formatter, a regex tester and more.
+- [Calculators (30 tools)](https://toolmater.com/): BMI, age, percentage, EMI/loan, discount, compound interest, profit margin and GPA/CGPA calculators, plus live crypto prices, a mortgage calculator, a BMI + calorie calculator, and a salary calculator that turns gross pay into take-home pay for any pay period, and a simple interest calculator that works out interest on a principal over years, months or days, and a tip calculator that works out the tip, the total bill and the per-person split for restaurant bills, and a savings goal calculator that shows how an initial deposit plus monthly contributions grow with compound interest toward a target, plus a water intake calculator, a period calculator, a final grade calculator, a split bill calculator and a fixed deposit calculator.
+- [Converters (13 tools)](https://toolmater.com/): unit converter, live currency converter with daily exchange rates for 150+ currencies, colour code converter, a combined Base64 / URL encoder-decoder, a Hijri date converter and a URL shortener, plus a URL encoder/decoder, a Unix timestamp converter and a timezone converter.
+- [Generators (14 tools)](https://toolmater.com/): password, QR code, barcode, meta tag and fake data generators, plus a WhatsApp link generator and a colour palette generator.
+- [YouTube Tools (9 tools)](https://toolmater.com/): thumbnail downloader, embed code generator, video ID extractor, title/description/tags checker, hashtag generator, title generator, description generator, video tags generator, character counter.
+- [Image & Daily Use Tools (24 tools)](https://toolmater.com/): image compressor & resizer, background remover, image to text (OCR), a social media image resizer, a dedicated image compressor, a JPG to PNG converter, a PNG to JPG converter, favicon generator, resume builder, invoice generator, notes & to-do, image format converter, live weather checker, a Pomodoro timer / stopwatch and an image cropper.
+- [SEO Tools (16 tools)](https://toolmater.com/): keyword density checker, SEO title checker, XML sitemap generator, HTML, CSS and JavaScript minifiers, hash generator, schema markup generator, robots.txt generator, Google SERP preview, Open Graph preview, URL slug generator and .htaccess generator, plus a meta tag analyzer, an Open Graph checker and a keyword ideas generator.
+- [PDF Tools (29 tools)](https://toolmater.com/): merge, split, compress, convert, rotate, lock, unlock, watermark, extract text, sign, reorder and number PDFs, edit metadata, fill forms, crop pages, add headers and footers, compare two PDFs by their text, and convert PDFs to Word, Excel and PowerPoint files, convert PowerPoint and Excel files to PDF, annotate PDFs and run OCR on scanned PDFs.
+- [Islamic & Everyday Tools (6 tools)](https://toolmater.com/): Zakat calculator, Islamic inheritance calculator, marks percentage calculator, electricity unit cost calculator, worldwide property area converter and Urdu to Roman Urdu converter.
+- [Live Lookup Tools (10 tools)](https://toolmater.com/): public holidays checker (200+ countries), IP address lookup, live football scores & standings, live cricket scores, prayer times finder, live gold rate, remote jobs finder, postal code lookup, visa / entry requirements checker, email validator.
+- [Fun & Inspiration Tools (5 tools)](https://toolmater.com/): Quran verse finder, fun fact generator, love calculator, emoji finder, free icons finder (200,000+ SVG icons).
+
+## Blog guides — all 44 guides, with summaries
+
+- [Sleep Cycle Calculator: The Best Time to Wake Up](https://toolmater.com/blog/sleep-calculator): Use a sleep cycle calculator to find the best time to wake up or go to bed. Learn how 90-minute sleep cycles work. It is free and instant.
+- [How Much Water Should You Drink a Day? Find Your Target](https://toolmater.com/blog/water-intake-calculator): How much water should you drink a day? It depends on your weight, activity and climate. Built to be simple: add your input and read the result.
+- [Ideal Weight Calculator: The Right Weight for Your Height](https://toolmater.com/blog/ideal-weight-calculator): What is the ideal weight for your height? Compare four clinical formulas, Devine, Robinson, Miller and Hamwi. It is free and instant.
+- [HTML Minifier: Minify HTML Online and Speed Up Your Pages](https://toolmater.com/blog/html-minifier): Minify HTML online to shrink page size and load faster. Learn what HTML minification removes, what it must never touch. No sign-up needed.
+- [CSS Minifier: Shrink Your Stylesheets and Load Pages Faster](https://toolmater.com/blog/css-minifier): Minify CSS online to cut stylesheet size by 15–40%. Learn what CSS minification removes safely, the spaces it must keep. It works on any device.
+- [JavaScript Minifier: Minify JS Safely Without Breaking Code](https://toolmater.com/blog/js-minifier): Minify JavaScript safely online. Learn why naive JS minification breaks code, how line-safe minification avoids it, and how to shrink scripts, free tool.
+- [Hash Generator: MD5, SHA-1 and SHA-256 in Plain English](https://toolmater.com/blog/hash-generator): What is a hash? Generate MD5, SHA-1 and SHA-256 hashes online and learn how checksums verify files and protect data, with a free private tool.
+- [Username Generator: 100+ Ideas and Rules for a Great Name](https://toolmater.com/blog/username-generator): Find a username that is free and memorable. Learn the formula behind great gamertags and handles, and generate personalised ideas in seconds.
+- [Business Name Generator: Find a Brandable Name That Lasts](https://toolmater.com/blog/business-name-generator): Generate business name ideas from a keyword. Learn what makes a new name strong, how to shortlist, and the checks to run before you commit.
+- [Countdown Timer Online: Stay on Pace for Exams and Talks](https://toolmater.com/blog/countdown-timer): Use an online countdown timer with presets, a progress ring and an alarm. Learn how timers improve exam practice. It is free and instant.
+- [Days Between Dates: Calculate Date Differences Accurately](https://toolmater.com/blog/date-difference-calculator): How many days between two dates? Learn the include/exclude trap, leap-year rules. Built to be simple: add your input and read the result.
+- [GST / VAT Calculator: Add or Remove Tax From Any Price](https://toolmater.com/blog/gst-vat-calculator): Add or remove GST/VAT at any rate and see net, tax and gross instantly. Built to be simple: add your input and read the result.
+- [Time Calculator: Add and Subtract Hours, Minutes, Seconds](https://toolmater.com/blog/time-calculator): Add or subtract times without base-60 headaches. Total shifts, runtimes and timesheets. No account, no download and no fuss — just the answer.
+- [Typing Speed Test: What Is a Good WPM, and How to Improve](https://toolmater.com/blog/typing-speed-test): Take a free one-minute typing speed test and learn what WPM means, what a good score is for your job. It works on your phone, tablet or computer.
+- [Morse Code Translator: Learn Morse and Decode Messages](https://toolmater.com/blog/morse-code-translator): Translate text to Morse code and Morse back to text, and hear any message as beeps. Learn the code's structure. It is free and private.
+- [Roman Numeral Converter: How Roman Numerals Work](https://toolmater.com/blog/roman-numeral-converter): Convert numbers to Roman numerals and back, with the subtractive rules explained. Learn to write 2026, read clock faces. It works on any device.
+- [CSS Gradient Generator: Create Gradients and Copy the CSS](https://toolmater.com/blog/color-gradient-generator): Build linear and radial CSS gradients with live preview and copy ready-to-paste code. Learn gradient types, colour-stop craft. Free, with no sign-up.
+- [Pregnancy Due Date Calculator: How Due Dates Are Calculated](https://toolmater.com/blog/pregnancy-due-date-calculator): How is a due date calculated? Learn Naegele's rule, cycle-length adjustments and what a dating scan changes. It is free and instant.
+- [Fuel Cost Calculator: Work Out the Real Cost of Any Trip](https://toolmater.com/blog/fuel-cost-calculator): Calculate the fuel cost of any journey from distance, consumption and price. Learn the formula, MPG vs L/100km. It is free and instant.
+- [Word Counter: Count Words, Characters and Reading Time](https://toolmater.com/blog/word-counter): Count words, characters, sentences and reading time instantly. Learn what counts as a word. Built to be simple: add your input and read the result.
+- [Password Generator: Create Strong Passwords That Stay Safe](https://toolmater.com/blog/password-generator): Generate strong random passwords, free. Learn why length beats complexity, how password managers help, and what entropy means in practice.
+- [Currency Converter: How Exchange Rates Work, Explained](https://toolmater.com/blog/currency-converter): Convert 150+ currencies with live rates. Learn mid-market rates, why banks charge. Built to be simple: add your input and read the result.
+- [Percentage Calculator: Percentages and Percentage Change](https://toolmater.com/blog/percentage-calculator): Work out percentages, percentage change and reverse percentages without the headache. Clear formulas, worked examples and a free calculator.
+- [Age Calculator: Your Exact Age in Years, Months and Days](https://toolmater.com/blog/age-calculator): Calculate your exact age in years, months, days and even hours. Learn how age is counted for forms. Use it as often as you like, on any device.
+- [BMI + Calorie Calculator: BMI, BMR and Daily Calorie Needs](https://toolmater.com/blog/bmi-calculator): Calculate BMI, BMR and daily calorie needs in one tool. Learn the Mifflin-St Jeor formula, activity multipliers and healthy targets. It is free.
+- [Image Compressor & Resizer: How to Shrink Photos Without Losing Quality](https://toolmater.com/blog/image-compressor): Compress and resize JPG, PNG and WebP images free, in your browser. Learn quality settings. Open it whenever you need it; it is always free.
+- [Base64 / URL Encoder-Decoder: Encoding Explained Simply](https://toolmater.com/blog/base64): Base64 and URL encoding, in one free tool. Learn where each is used, why links break, and how to fix encoded text fast. It is free and instant to use.
+- [Merge PDF: Combine PDF Files Into One, in the Right Order](https://toolmater.com/blog/merge-pdf): Merge multiple PDFs into one file, in your browser. Learn ordering, page-count checks and privacy benefits of local merging. It is free and instant.
+- [Unit Converter: Convert Length, Weight and Temperature](https://toolmater.com/blog/unit-converter): Convert length, weight, temperature, speed, area and volume accurately. Learn the factor method. Open it whenever you need it; it is always free.
+- [Loan / EMI Calculator: How EMIs Work and How to Pay Less](https://toolmater.com/blog/emi-calculator): Calculate loan EMI, total interest and total payment. Learn how tenure changes everything, why extra payments work. It is free and instant.
+- [Invoice Generator: Create Professional Invoices, Get Paid](https://toolmater.com/blog/invoice-generator): Create a clean invoice and download it as a PDF, free. Learn what every invoice must include, numbering, due dates. It works on any device.
+- [Keyword Density Checker: What It Is and Why It Matters](https://toolmater.com/blog/keyword-density-checker): Analyse keyword density for words and phrases free. Learn healthy ranges, why stuffing hurts rankings. It works on your phone, tablet or computer.
+- [JSON Formatter: Format, Validate and Debug JSON Easily](https://toolmater.com/blog/json-formatter): Format, validate and minify JSON free in your browser. Learn the five syntax rules that cause almost every error. It is free and instant.
+- [YouTube Thumbnail Downloader: Download Any Video Thumbnail](https://toolmater.com/blog/yt-thumbnail): Download YouTube thumbnails in HD, SD and smaller sizes free. Learn the four standard sizes, fair-use basics. It is free and instant.
+- [Weather Checker: How to Read a Forecast Like a Meteorologist](https://toolmater.com/blog/weather-checker): Check live weather and a 7-day forecast for any city. Learn what precipitation percentages really mean. It works on your phone, tablet or computer.
+- [Compound Interest Calculator: How Compounding Grows Savings](https://toolmater.com/blog/compound-interest-calculator): See how savings grow with compound interest and monthly deposits — with daily compounding and a Rule of 72 estimate. Learn the formula and the rule of 72.
+- [GPA / CGPA Calculator: How GPA Is Calculated and Raised](https://toolmater.com/blog/gpa-calculator): Calculate semester GPA and cumulative CGPA from grades and credit hours. Learn the weighted formula. Use it as often as you like, on any device.
+- [Emoji Finder: Find and Copy the Right Emoji in Seconds](https://toolmater.com/blog/emoji-finder): Search emojis by keyword and copy any emoji in one tap. Learn how emoji are organised. Built to be simple: add your input and read the result.
+- [How to Compress a PDF: Shrink Large PDFs Step by Step](https://toolmater.com/blog/how-to-compress-pdf): Learn how to compress a PDF step by step: shrink large files for email and portals, balance quality vs size, and work towards 200KB or 100KB targets.
+- [How to Create a QR Code: Step by Step, Print & Scan Tips](https://toolmater.com/blog/how-to-create-qr-code): Learn how to create a QR code step by step for links, text and Wi-Fi: pick the right content, set error correction, and print it so it scans first time.
+- [Sleep Schedule by Age: How Much Sleep Do You Need?](https://toolmater.com/blog/sleep-schedule-by-age): See the sleep schedule by age — newborns to older adults — with recommended hours for every group, plus how to build a bedtime from your wake-up time.
+- [ToolMater vs Smallpdf: Which Free PDF Tools Win in 2026?](https://toolmater.com/blog/toolmater-vs-smallpdf): ToolMater vs Smallpdf, compared fairly: free limits, prices, privacy and features. Two tasks a day and a 5 MB cap vs unlimited PDF tools in your browser.
+- [ToolMater vs iLovePDF: Which Free PDF Tools Win in 2026?](https://toolmater.com/blog/toolmater-vs-ilovepdf): ToolMater vs iLovePDF, compared fairly: free per-task limits, Premium prices, privacy and features. Per-task caps and uploads vs no-cap in-browser tools.
+- [How to Convert JPG to PDF: Turn Your Photos into One PDF](https://toolmater.com/blog/how-to-convert-jpg-to-pdf): Learn how to convert JPG to PDF free online: add photos, arrange them in order, choose A4 or fit-to-image pages, and download one tidy PDF — no sign-up.
+
+## Frequently asked questions
+
+- **Are the tools on ToolMater really free?** Yes — all 169 tools are completely free: no premium tier, no usage limits, no watermarks and no limited free trial.
+- **Do I need to sign up or install anything?** No — there is no account to create and nothing to download; every tool opens in a web browser on a phone, tablet or computer, and ToolMater can be installed as an app from the browser.
+- **Is my data private when I use these tools?** Yes — most tools run entirely in the visitor's browser, so text, numbers, images and files never leave the device; the live-lookup tools send only the lookup itself (a city, a word, a currency pair) to a free public API.
+- **Which are the most popular tools?** The Word Counter, BMI + Calorie Calculator, Live Currency Converter, Merge PDF, Image Compressor & Resizer, Password Generator and YouTube Thumbnail Downloader.
+- **Do ToolMater tools work on mobile phones?** Yes — the site is fully responsive, and the installable app keeps the browser-based tools working offline after the first visit.
+- **Why do some tools need an internet connection?** Only the live-lookup tools, because they fetch fresh data (weather, live currency rates, prayer times, football scores, holidays and similar) from free public APIs; every other tool works entirely in the browser, online or offline.
+
+## For agents
+
+- Short version of this file: https://toolmater.com/llms.txt
+- Markdown version of the homepage: https://toolmater.com/index.md (also linked from the homepage with rel="alternate" type="text/markdown"; the static copy in this build lives at assets/index.md).
+- In-browser tools (WebMCP): the homepage registers search_tools, list_categories, count_words and open_tool via navigator.modelContext.registerTool() on page load, so in-browser agents can search and open ToolMater tools directly.
+- MCP Server Card (SEP-1649): https://toolmater.com/.well-known/mcp/server-card.json (static copy in this build at assets/server-card.json).
+- Sitemap: https://toolmater.com/sitemap.xml
+- Robots policy: https://toolmater.com/robots.txt — all crawlers allowed.

@@ -1,0 +1,320 @@
+# ToolMater — .htaccess additions for agent readiness (live hosting only)
+# ---------------------------------------------------------------------
+# Response headers and content negotiation CANNOT be done by a static
+# HTML page — they are server jobs. Add the block below to the site's
+# existing public_html/.htaccess (keep the current compression, caching,
+# clean-URL and security rules) and upload the companion files to the
+# matching paths in public_html:
+#
+#   llms.txt        -> public_html/llms.txt            (from assets/llms.txt)
+#   homepage .md    -> public_html/index.md            (from assets/index.md)
+#   server card     -> public_html/.well-known/mcp/server-card.json
+#                      (from assets/server-card.json)
+#
+# ---------------------------------------------------------------------
+# 1) RFC 8288 Link header on the homepage, advertising llms.txt and the
+#    Markdown alternate (audit item: "Homepage advertises resources via
+#    Link headers").
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html'">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+  </If>
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 2) Serve the Markdown representation when an agent sends
+#    "Accept: text/markdown" for the homepage (audit item: "Serves
+#    Markdown when an agent asks for it"). Browsers never send that
+#    Accept header for navigations, so normal visitors are unaffected.
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ /index.md [T=text/markdown,L]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 3) Correct MIME types for the agent files.
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType text/plain .txt
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 4) SPA clean-URL allowlist status (.htaccess v7, 2026-11-13).
+#    The main public_html/.htaccess (Section 2.1) only rewrites the
+#    slugs the site really has to index.html; everything else returns
+#    a real 404. The allowlist now holds 107 slugs: 100 tools, the 4
+#    company pages (about-us, contact-us, privacy-policy, disclaimer)
+#    and the 3 offer routes (hosting-offer, muse-ai-free-offer and its
+#    music-ai-free-offer alias). v5 added currency-converter
+#    (Live Currency Converter). v6 added the five live-API tools:
+#      weather-checker, english-dictionary, crypto-price-checker,
+#      mortgage-calculator, iban-checker
+#    Any future tool or page MUST be added to that allowlist in the
+#    main .htaccess as well, or its clean URL will return 404.
+#    v7 added the twenty tools of the 100-tool build:
+#      card-bin-checker, world-clock, public-holidays-checker,
+#      ip-lookup, sunrise-sunset, football-scores, f1-schedule,
+#      postal-code-lookup, visa-checker, quran-verse-finder,
+#      bible-verse-finder, poetry-finder, daily-inspiration-quotes,
+#      random-joke-generator, daily-advice-generator, dog-cat-facts,
+#      emoji-finder, free-icons-finder, cooking-converter, math-solver
+
+# ---------------------------------------------------------------------
+# 5) SPA clean-URL allowlist update (.htaccess v8, 2026-11-13).
+#    Ten low-traffic tools were replaced with ten new tools; the total
+#    stays 107 slugs (100 tools + 4 company pages + 3 offer routes).
+#    REMOVE these retired slugs from the Section 2.1 allowlist:
+#      youtube-tags-checker, youtube-description-formatter,
+#      daily-inspiration-quotes, serp-preview, robots-txt-generator,
+#      url-slug-generator, open-graph-preview, schema-generator,
+#      tip-calculator, math-solver
+#    ADD these new slugs to the Section 2.1 allowlist:
+#      fun-fact-generator, anime-quote-finder, harry-potter-finder,
+#      email-validator, vin-decoder,
+#      fake-data-generator, free-pc-games-finder, yes-no-oracle,
+#      kanye-quotes-generator
+
+# --------------------------------------------------------------------
+# 6) SPA clean-URL allowlist update (.htaccess v10, 2026-11-13).
+#    Third replacement batch: ten more tools were replaced; the total
+#    stays 107 slugs (100 tools + 4 company pages + 3 offer routes).
+#    The Social Media Tools category is gone (its only tool retired),
+#    so the site now has 11 categories.
+#    REMOVE these retired slugs from the Section 2.1 allowlist:
+#      vin-decoder, iban-checker, kanye-quotes-generator,
+#      yes-no-oracle, daily-horoscope, free-pc-games-finder,
+#      f1-schedule, bible-verse-finder, instagram-image-resizer,
+#      meme-generator
+#    ADD these new slugs to the Section 2.1 allowlist:
+#      image-compressor, jpg-to-png-converter,
+#      whatsapp-link-generator, bmi-calorie-calculator,
+#      color-palette-generator,
+#      base64-url-encoder, pomodoro-timer, love-calculator,
+#      json-formatter
+
+# ---------------------------------------------------------------------
+# 5) Phase 2 status (.htaccess v11, 2026-11-13).
+#    The allowlist must now hold 148 routes: 121 tools, the 4 company
+#    pages, the 3 offer routes, /blog and the 20 blog article routes
+#    under /blog/<tool-slug>. v11 adds the 20 Phase-2 tools:
+#      sleep-calculator, water-intake-calculator,
+#      ideal-weight-calculator, html-minifier, css-minifier,
+#      js-minifier, hash-generator,
+#      username-generator, business-name-generator, countdown-timer,
+#      date-difference-calculator, gst-vat-calculator, time-calculator,
+#      typing-speed-test, morse-code-translator,
+#      roman-numeral-converter, color-gradient-generator,
+#      pregnancy-due-date-calculator, fuel-cost-calculator
+#    plus: blog, and blog/<each of the same 20 slugs>.
+#    The main public_html/.htaccess Section 2.1 allowlist MUST gain
+#    these 41 routes (20 tools + blog + 20 articles) or their clean
+#    URLs will return 404 on the live host.
+
+# ---------------------------------------------------------------------
+# 7) SEO update (.htaccess v12, 2026-11-15).
+#    Duplicate tools were merged for keyword cannibalization and three
+#    new tools added; the total stays 121 tools. The allowlist must now
+#    hold 168 routes: 121 tools, the 4 company pages, the 3 offer
+#    routes, /blog and 40 blog article routes under /blog/<tool-slug>.
+#    REMOVE these retired tool slugs from the Section 2.1 allowlist:
+#      image-tools, base64-url-encoder, bmi-calorie-calculator
+#    (their jobs now live at /image-compressor, /base64 and
+#    /bmi-calculator respectively.)
+#    ADD these new tool slugs to the Section 2.1 allowlist:
+#      lorem-ipsum-generator, csv-to-json-converter,
+#      password-strength-checker
+#    ADD these 20 new blog article routes (blog/<slug>):
+#      word-counter, password-generator, qr-generator,
+#      currency-converter, percentage-calculator, age-calculator,
+#      bmi-calculator, image-compressor, base64, merge-pdf,
+#      unit-converter, emi-calculator, invoice-generator,
+#      keyword-density-checker, json-formatter, yt-thumbnail,
+#      weather-checker, compound-interest-calculator, gpa-calculator,
+#      emoji-finder
+
+# ---------------------------------------------------------------------
+# 8) Canonical fix for non-JS crawlers (.htaccess v14, 2026-11-15).
+#    WHY: ToolMater is a single-page app — every clean URL is rewritten
+#    to the same index.html, whose <link rel="canonical"> points at the
+#    homepage. JavaScript (appNavigate in core.js) rewrites the
+#    canonical to each route's own URL on load, so Google (which
+#    renders JS) already sees self-referencing canonicals. Audit tools
+#    that crawl the RAW HTML without rendering JS, however, still see
+#    the homepage canonical on all 127+ routes and report
+#    "Canonicals: Canonicalised" (High).
+#    FIX: add the block below to the MAIN public_html/.htaccess. It
+#    sends a self-referencing canonical in the HTTP Link response
+#    header for every extensionless route, which raw-HTML crawlers
+#    honour. The homepage is excluded (its HTML tag already
+#    self-references), and file URLs (dots: .txt, .xml, .ico, assets)
+#    are excluded. After upload, verify with:
+#      curl -sI https://toolmater.com/word-counter | grep -i "^link:"
+#    which must return: Link: <https://toolmater.com/word-counter>;
+#    rel="canonical" — and re-run the audit.
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} != '/' && %{REQUEST_URI} != '/index.html' && %{REQUEST_URI} !~ /\./">
+    Header set Link "<https://toolmater.com%{REQUEST_URI}e>; rel=\"canonical\""
+  </If>
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 9) MULTI-PAGE CONVERSION (.htaccess v15, 2026-11-16) — SUPERSEDES the
+#    SPA allowlist rewrites of sections 4–7.
+#    ToolMater is no longer a single-page app. Every route is now a real
+#    static HTML file in public_html, generated from the same data:
+#      index.html                 -> /
+#      <tool-slug>.html           -> /<tool-slug>            (120 files)
+#      blog.html                  -> /blog
+#      blog/<tool-slug>.html      -> /blog/<tool-slug>       (40 files)
+#      about-us.html, contact-us.html, privacy-policy.html,
+#      disclaimer.html            -> the 4 company pages
+#      hosting-offer.html, muse-ai-free-offer.html -> the 2 offers
+#    In the MAIN public_html/.htaccess, DELETE the old Section 2.1 SPA
+#    allowlist rewrite (which sent every slug to index.html) and ADD the
+#    block below instead. It maps each clean URL to its real file with
+#    an internal rewrite (no redirect, HTTP 200, URL unchanged), keeps
+#    the music-ai-free-offer alias working, and anything without a real
+#    file returns a genuine 404. Real files and directories (assets/,
+#    *.html requested directly, robots.txt, sitemap.xml, sw.js) are
+#    served as-is. Section 8's canonical Link header stays: it now
+#    simply matches the self-referencing canonical tag that every page
+#    carries in its own HTML.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Muse AI offer alias (same page as muse-ai-free-offer)
+  RewriteRule ^music-ai-free-offer$ muse-ai-free-offer.html [L]
+  # Blog index and blog articles
+  RewriteRule ^blog$ blog.html [L]
+  RewriteRule ^blog/([a-z0-9-]+)$ blog/$1.html [L]
+  # Tools, company pages and offers: /<slug> -> /<slug>.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+</IfModule>
+#    After upload, verify:
+#      curl -s -o /dev/null -w "%{http_code}" https://toolmater.com/word-counter
+#    must print 200 (not 301/302), and the page source must show the
+#    Word Counter's own <title> and canonical — not the homepage's.
+
+# --------------------------------------------------------------------
+# 10) SEOptimer fixes (.htaccess v16, 2026-11-17) — three audit items
+#     from the user's screenshot: render-blocking resources (High),
+#     serve resources from a CDN (Medium), custom 404 page (Medium).
+#
+# 10a) CUSTOM 404 PAGE — the live .htaccess currently has a plain-text
+#     ErrorDocument (Apache's quoted-string form), which serves a
+#     133-byte text message. Audit tools do not count that as a custom
+#     404 page. FIX: upload the new 404.html from this pack to
+#     public_html/404.html and REPLACE the old ErrorDocument line in
+#     the MAIN public_html/.htaccess with:
+#
+#       ErrorDocument 404 /404.html
+#
+#     The v15 rewrite block already lets unknown URLs fall through to
+#     a genuine 404 (a slug with no matching .html file, or any other
+#     unknown path), so no rewrite change is needed. 404.html is a
+#     branded ToolMater page (same header/footer) with links to the
+#     homepage, the blog and 8 popular tools, and carries
+#     "noindex, follow" — it must NOT be added to sitemap.xml.
+#     Verify after upload:
+#       curl -s -o /dev/null -w "%{http_code}" https://toolmater.com/no-such-page-xyz
+#     must print 404, and opening that URL in a browser must show the
+#     ToolMater "This page doesn't exist" page — not plain text and
+#     not the Hostinger default page.
+#
+# 10b) RENDER-BLOCKING RESOURCES — fixed in the HTML itself (pack
+#     v46): every page's <head> no longer contains ANY
+#     <link rel="stylesheet"> (the old <noscript> fallback copy of
+#     site.css was the one literal stylesheet link audit crawlers
+#     counted). site.css now loads only via
+#     <link rel="preload" as="style" onload="...rel='stylesheet'">,
+#     the above-the-fold CSS stays inlined as critical CSS, and all
+#     JavaScript stays defer. No .htaccess change is needed for this
+#     item; just upload the v46 pages and re-run the audit.
+#
+# 10c) CDN — the site already sits behind Hostinger's CDN (responses
+#     carry "Server: hcdn" and x-hcdn-* headers), but with edge
+#     caching OFF everything is served DYNAMIC from the origin, so
+#     audit tools report "resources are not served from a CDN".
+#     FIX (hPanel, one toggle): Websites -> toolmater.com ->
+#     Dashboard -> Advanced -> Cache Manager -> turn "Automatic
+#     cache" ON. Then, if the MAIN .htaccess sets
+#     "Cache-Control: no-cache, no-store, must-revalidate" on HTML
+#     responses, change the HTML rule to:
+#
+#       <IfModule mod_headers.c>
+#         <FilesMatch "\.(html)$">
+#           Header set Cache-Control "public, max-age=0, must-revalidate"
+#         </FilesMatch>
+#       </IfModule>
+#
+#     so the edge can store pages and revalidate them, while the
+#     versioned assets (?v=58) keep their existing
+#     "public, max-age=31536000, immutable" rule. Verify:
+#       curl -sI https://toolmater.com/ | grep -i x-hcdn-cache-status
+#     run it twice — the second response should no longer say
+#     DYNAMIC for cached content, and re-running the audit should
+#     clear the CDN item.
+
+# ---------------------------------------------------------------------
+# 11) WWW -> NON-WWW CANONICAL HOST REDIRECT (.htaccess v19,
+#     2026-11-19) — audit item: "WWW and non-WWW work as separate
+#     websites". ToolMater's canonical host is the NON-WWW host:
+#     every page's <link rel="canonical">, og:url, JSON-LD @id and
+#     every sitemap.xml <loc> already use https://toolmater.com
+#     (verified: no www.toolmater.com URL exists anywhere in the
+#     site files). The ONLY correct fix for the audit item is a
+#     server-side 301 from the www host to the non-www host.
+#
+#     The rule below is ALREADY at the top of the pack .htaccess
+#     (v18, Section 1, right after "RewriteEngine On") and MUST
+#     stay there — before the clean-URL rewrites of section 9 —
+#     in every future pack:
+#
+#       RewriteCond %{HTTPS} off [OR]
+#       RewriteCond %{HTTP_HOST} ^www\.toolmater\.com$ [NC]
+#       RewriteRule ^(.*)$ https://toolmater.com/$1 [L,R=301]
+#
+#     One rule does both jobs (forces HTTPS AND drops the www) so
+#     any www or http request lands on the canonical URL in a
+#     single 301, keeping the full path and query string.
+#
+#     VERIFIED LIVE 2026-11-19 (curl -sI):
+#       https://www.toolmater.com/        -> 301 https://toolmater.com/
+#       https://www.toolmater.com/base64  -> 301 https://toolmater.com/base64
+#       https://www.toolmater.com/base64?x=1, /blog/base64,
+#       /word-counter/ and even unknown paths all 301 the same way.
+#
+#     REMAINING TRAP — why some checkers STILL flag the item even
+#     though the redirect works: http://www.toolmater.com takes
+#     TWO hops. Hostinger's CDN edge (hcdn) applies the hPanel
+#     "Force HTTPS" setting BEFORE the request reaches .htaccess,
+#     so hop 1 is http://www... -> https://www... (www kept,
+#     served by the edge) and only hop 2 (the .htaccess rule
+#     above) drops the www. A checker that follows just the first
+#     redirect, or that starts from the http://www URL, still sees
+#     a www address and reports the two hosts as separate sites.
+#     FIX (hPanel, one toggle — no file change): Websites ->
+#     toolmater.com -> Dashboard -> Security / SSL -> turn
+#     "Force HTTPS" OFF. This is safe: the .htaccess rule above
+#     already forces HTTPS in the same single 301, so after the
+#     toggle http://www.toolmater.com/<path> goes straight to
+#     https://toolmater.com/<path> in ONE hop. Do NOT turn off
+#     the SSL certificate itself — only the Force HTTPS toggle.
+#     Verify after the toggle (all four must be ONE 301 straight
+#     to the non-www https URL):
+#       curl -sI http://www.toolmater.com/base64 | grep -i location
+#       curl -sI http://toolmater.com/base64     | grep -i location
+#       curl -sI https://www.toolmater.com/base64 | grep -i location
+#     each must print: location: https://toolmater.com/base64
+#     Then re-run the checker fresh (its previous crawl is
+#     cached; the item clears on the next crawl).
+#
+#     BELT-AND-BRACES (added 2026-11-19 in the site files): an
+#     inline script in index.html's <head> and at the top of
+#     assets/core.js (loaded by every page) sends any visitor
+#     who still lands on www.toolmater.com to the same path on
+#     https://toolmater.com via location.replace. This is only a
+#     fallback for a misconfigured mirror or a lost .htaccess —
+#     it is NOT a substitute for the 301 above, which is what
+#     search engines and audit tools honour.
